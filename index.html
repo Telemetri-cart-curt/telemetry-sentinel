@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telemetry Sentinel | Veri Kesintisi Analizi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --ts-bg: #f5f7fa;
+            --ts-border: #e3e8ef;
+            --ts-text-muted: #5b6676;
+            --ts-station: #c0392b;
+            --ts-station-bg: #fdecea;
+            --ts-bus: #b45f06;
+            --ts-bus-bg: #fff4e5;
+            --ts-sensor: #1f6fb2;
+            --ts-sensor-bg: #e8f1fb;
+            --ts-ok: #1e7e4a;
+            --ts-ok-bg: #e7f6ee;
+        }
+        body { background: var(--ts-bg); color: #1f2933; }
+        .card { border-color: var(--ts-border); border-radius: 12px; }
+        .text-muted-ts { color: var(--ts-text-muted); }
+        .step-number {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #e8eef6; color: #2c4a6b; font-weight: 600; flex-shrink: 0;
+        }
+        .drop-zone {
+            border: 2px dashed #b9c4d2; border-radius: 12px; background: #fafbfd;
+            padding: 2.5rem 1rem; text-align: center; transition: background .15s, border-color .15s;
+        }
+        .drop-zone.active { border-color: #0d6efd; background: #eef4ff; }
+        .source-label {
+            display: inline-block; min-width: 92px; text-align: center;
+            font-size: .8rem; font-weight: 600; padding: .3rem .6rem; border-radius: 6px;
+        }
+        .source-istasyon { color: var(--ts-station); background: var(--ts-station-bg); }
+        .source-otobus { color: var(--ts-bus); background: var(--ts-bus-bg); }
+        .source-sensor { color: var(--ts-sensor); background: var(--ts-sensor-bg); }
+        .source-ok { color: var(--ts-ok); background: var(--ts-ok-bg); }
+        .finding { border-bottom: 1px solid var(--ts-border); padding: 1rem 0; }
+        .finding:last-child { border-bottom: 0; }
+        .unit-box { border: 1px solid var(--ts-border); border-radius: 10px; padding: .75rem; background: #fff; height: 100%; }
+        .unit-box.down { border-color: #f1b8b1; background: #fff8f7; }
+        .sensor-chip { font-size: .78rem; padding: .15rem .5rem; border-radius: 4px; margin: .15rem .15rem 0 0; display: inline-block; }
+        .format-sample { background: #f1f4f8; border-radius: 8px; padding: .75rem 1rem; font-size: .85rem; }
+        textarea.font-monospace { font-size: .85rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar bg-white border-bottom">
+    <div class="container" style="max-width: 980px;">
+        <span class="navbar-brand d-flex align-items-center gap-2 mb-0">
+            <i class="bi bi-broadcast text-primary fs-4"></i>
+            <span>
+                <span class="fw-semibold d-block lh-sm">Telemetry Sentinel</span>
+                <small class="text-muted-ts" style="font-size: .78rem;">Otobüs filosu veri kesintisi analizi</small>
+            </span>
+        </span>
+        <span id="server-status" class="badge rounded-pill text-bg-light border fw-normal">
+            <i class="bi bi-hourglass-split"></i> Sunucuya bağlanıyor
+        </span>
+    </div>
+</nav>
+
+<main class="container py-4" style="max-width: 980px;">
+
+    <!-- NASIL ÇALIŞIR -->
+    <section class="mb-4">
+        <h1 class="h4 fw-semibold mb-1">Veri kesintisinin kaynağını bulun</h1>
+        <p class="text-muted-ts mb-3">Kesinti kayıtlarını içeren CSV dosyasını yükleyin. Sistem, sorunun sensörde mi, otobüste mi yoksa ana istasyonda mı olduğunu söyler.</p>
+        <div class="row g-3">
+            <div class="col-md-4 d-flex gap-2">
+                <span class="step-number">1</span>
+                <div><div class="fw-semibold">Dosyayı yükleyin</div><div class="small text-muted-ts">Kesinti kayıtlarını içeren .csv dosyası</div></div>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <span class="step-number">2</span>
+                <div><div class="fw-semibold">Sistem analiz eder</div><div class="small text-muted-ts">Aynı anda kesilen sensörleri karşılaştırır</div></div>
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <span class="step-number">3</span>
+                <div><div class="fw-semibold">Sonucu okuyun</div><div class="small text-muted-ts">Her kesinti için sorunun yeri ve önerilen işlem</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 1. DOSYA YÜKLEME -->
+    <section class="card mb-4">
+        <div class="card-body p-4">
+            <h2 class="h6 fw-semibold mb-3">1. Kesinti dosyasını yükleyin</h2>
+
+            <label id="drop-zone" for="file-input" class="drop-zone d-block" role="button">
+                <i class="bi bi-cloud-arrow-up fs-1 text-primary"></i>
+                <div class="fw-semibold mt-2">Dosyayı buraya sürükleyin</div>
+                <div class="small text-muted-ts mb-3">veya</div>
+                <span class="btn btn-primary"><i class="bi bi-folder2-open me-1"></i> Bilgisayardan dosya seç</span>
+                <div class="small text-muted-ts mt-3">Sadece .csv dosyası, en fazla 5 MB</div>
+                <input type="file" id="file-input" accept=".csv" class="d-none">
+            </label>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <span class="small text-muted-ts">İlk kez mi kullanıyorsunuz?</span>
+                <button type="button" id="try-sample" class="btn btn-outline-primary btn-sm">
+                    <i class="bi bi-play-circle me-1"></i> Örnek dosyayla dene
+                </button>
+                <a href="/ornek.csv" class="btn btn-link btn-sm"><i class="bi bi-download me-1"></i> Örnek dosyayı indir</a>
+            </div>
+
+            <details class="mt-3">
+                <summary class="small fw-semibold" style="cursor: pointer;">Dosya nasıl olmalı?</summary>
+                <div class="format-sample mt-2">
+                    <div class="mb-2 small">Her satır, bir sensörden verinin istasyona <strong>ulaşmadığı</strong> zaman aralığıdır. İlk satır başlık olmalıdır.</div>
+                    <pre class="mb-2 small">otobus,sensor,baslangic,bitis
+B1,S1,00:00:02,00:00:09
+B1,S2,00:00:05,00:00:12</pre>
+                    <ul class="small mb-0 ps-3">
+                        <li>Zamanlar saat:dakika:saniye biçiminde yazılır (ör. 00:00:05).</li>
+                        <li>Başlangıç zamanı bitişten önce olmalıdır.</li>
+                        <li>Otobüs ve sensör adları filodaki adlarla aynı olmalıdır: <span id="fleet-names" class="fw-semibold">—</span></li>
+                        <li>Excel'den "CSV" olarak kaydedilmiş dosyalar da kabul edilir.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- YÜKLENİYOR -->
+    <div id="loading" class="card mb-4 d-none">
+        <div class="card-body p-4 d-flex align-items-center gap-3">
+            <div class="spinner-border text-primary" role="status"></div>
+            <div><div class="fw-semibold">Analiz ediliyor…</div><div class="small text-muted-ts" id="loading-file"></div></div>
+        </div>
+    </div>
+
+    <!-- 2. SONUÇ -->
+    <section id="result-card" class="card mb-4 d-none">
+        <div class="card-body p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                <h2 class="h6 fw-semibold mb-0">2. Sonuç</h2>
+                <span class="small text-muted-ts" id="result-meta"></span>
+            </div>
+
+            <div id="result-headline" class="alert mb-3"></div>
+
+            <div id="findings"></div>
+
+            <div id="errors" class="d-none">
+                <p class="mb-2">Aşağıdaki satırları düzeltip dosyayı tekrar yükleyin:</p>
+                <ul id="error-list" class="mb-2"></ul>
+                <p id="error-more" class="small text-muted-ts d-none"></p>
+                <p class="small text-muted-ts mb-0">Doğru biçim için yukarıdaki "Dosya nasıl olmalı?" bölümüne bakabilir veya örnek dosyayı indirebilirsiniz.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FİLO DURUMU -->
+    <section id="fleet-card" class="card mb-4 d-none">
+        <div class="card-body p-4">
+            <h2 class="h6 fw-semibold mb-1">3. Filo durumu</h2>
+            <p class="small text-muted-ts mb-3">Yüklenen dosyadaki süre boyunca arıza tespit edilen birimler</p>
+            <div class="row g-3" id="fleet-grid"></div>
+        </div>
+    </section>
+
+    <!-- EK BİLGİLER -->
+    <div class="accordion" id="extras">
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rules">
+                    <i class="bi bi-question-circle me-2"></i> Sonuç nasıl belirleniyor?
+                </button>
+            </h2>
+            <div id="rules" class="accordion-collapse collapse" data-bs-parent="#extras">
+                <div class="accordion-body">
+                    <p class="small">Sistem, aynı anda kesilen sensörlere bakar ve aşağıdaki kuralları sırayla dener. İlk uyan kural sonucu belirler.</p>
+                    <ol class="small mb-2">
+                        <li class="mb-1"><span class="source-label source-istasyon">Ana istasyon</span> Filodaki <strong>tüm otobüslerin</strong> tüm sensörleri aynı anda kesildiyse.</li>
+                        <li class="mb-1"><span class="source-label source-otobus">Otobüs</span> Bir otobüsün <strong>tüm sensörleri</strong> aynı anda kesildiyse.</li>
+                        <li><span class="source-label source-sensor">Sensör</span> Bir otobüste <strong>tek veya birkaç sensör</strong> kesildiyse.</li>
+                    </ol>
+                    <p class="small text-muted-ts mb-0">Kesintiler kısmen çakışıyorsa, sistem çakışan ve çakışmayan kısımları ayrı ayrı değerlendirir. Bu yüzden tek bir kesinti birden fazla sonuç satırına bölünebilir.</p>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#scenarios">
+                    <i class="bi bi-ui-checks me-2"></i> Hazır test senaryoları
+                </button>
+            </h2>
+            <div id="scenarios" class="accordion-collapse collapse" data-bs-parent="#extras">
+                <div class="accordion-body">
+                    <p class="small text-muted-ts">Her senaryo, belirli bir arıza türünü gösteren küçük bir dosya oluşturup analiz eder.</p>
+                    <div id="scenario-buttons" class="d-flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+        </div>
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#editor">
+                    <i class="bi bi-pencil-square me-2"></i> Veriyi elle düzenle
+                </button>
+            </h2>
+            <div id="editor" class="accordion-collapse collapse" data-bs-parent="#extras">
+                <div class="accordion-body">
+                    <p class="small text-muted-ts">Son yüklenen dosyanın içeriği burada görünür. Değiştirip yeniden analiz edebilirsiniz.</p>
+                    <textarea id="csv-editor" rows="8" class="form-control font-monospace mb-2" spellcheck="false">otobus,sensor,baslangic,bitis
+</textarea>
+                    <button type="button" id="run-editor" class="btn btn-primary btn-sm"><i class="bi bi-play-fill me-1"></i> Bu veriyi analiz et</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Analiz bu sayfada yapılmaz: dosya FastAPI sunucusuna (/api/analyze) gönderilir,
+// kararı Python karar motoru verir. Bu kod yalnızca sonucu ekrana yazar.
+
+const LABELS = { istasyon: 'Ana istasyon', otobus: 'Otobüs', sensor: 'Sensör' };
+let fleet = { otobusler: [], sensorler: [] };
+const $ = (id) => document.getElementById(id);
+
+function esc(value) {
+    return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function show(id, visible) { $(id).classList.toggle('d-none', !visible); }
+
+// ------------------------------------------------------------ Analiz isteği
+async function analyze(text, fileName) {
+    if (!text.trim()) return;
+    let name = fileName || 'kesinti.csv';
+    if (!name.toLowerCase().endsWith('.csv')) name += '.csv';
+    $('csv-editor').value = text;
+
+    const form = new FormData();
+    form.append('file', new File([text], name, { type: 'text/csv' }));
+    $('loading-file').textContent = name;
+    show('loading', true);
+    show('result-card', false);
+    try {
+        const response = await fetch('/api/analyze', { method: 'POST', body: form });
+        const body = await response.json();
+        body.ok ? renderResult(body, name) : renderErrors(body, name);
+    } catch (err) {
+        renderErrors({ errors: ['Sunucuya ulaşılamadı. Uygulamanın çalıştığından emin olup sayfayı yenileyin.'], total_errors: 1 }, name);
+    } finally {
+        show('loading', false);
+        show('result-card', true);
+        $('result-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+async function analyzeFile(file) {
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.csv')) {
+        renderErrors({ errors: [`"${file.name}" bir CSV dosyası değil. Lütfen .csv uzantılı bir dosya seçin.`], total_errors: 1 }, file.name);
+        show('result-card', true);
+        return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+        renderErrors({ errors: ['Dosya 5 MB sınırını aşıyor.'], total_errors: 1 }, file.name);
+        show('result-card', true);
+        return;
+    }
+    analyze(await file.text(), file.name);
+}
+
+// ------------------------------------------------------------ Sonuç
+function actionFor(f) {
+    if (f.source === 'istasyon') return 'Otobüslere ekip göndermeyin; ana istasyonun alıcı sunucusunu ve ağ bağlantısını kontrol edin.';
+    if (f.source === 'otobus') return `${f.bus} otobüsünün iletişim cihazını ve güç bağlantısını kontrol edin.`;
+    return `${f.bus} otobüsünün ${f.sensors.join(', ')} sensör bağlantısını kontrol edin.`;
+}
+
+function setHeadline(kind, icon, title, text) {
+    $('result-headline').className = `alert alert-${kind} d-flex gap-2 mb-3`;
+    $('result-headline').innerHTML = `<i class="bi ${icon} fs-5"></i><div><div class="fw-semibold">${esc(title)}</div>${text ? `<div class="small">${esc(text)}</div>` : ''}</div>`;
+}
+
+function renderResult(body, name) {
+    const findings = body.findings;
+    $('result-meta').textContent = `${name} · ${body.record_count} kayıt · ${body.elapsed_ms} ms`;
+    show('errors', false);
+
+    if (!findings.length) {
+        setHeadline('success', 'bi-check-circle', 'Kesinti bulunamadı.', 'Dosyada analiz edilecek bir kesinti kaydı yok.');
+        $('findings').innerHTML = '';
+    } else {
+        const s = body.summary;
+        const parts = [
+            s.istasyon && `${s.istasyon} ana istasyon`,
+            s.otobus && `${s.otobus} otobüs`,
+            s.sensor && `${s.sensor} sensör`
+        ].filter(Boolean).join(', ');
+        setHeadline('warning', 'bi-exclamation-triangle', `${findings.length} sorun tespit edildi`, `Dağılım: ${parts} arızası.`);
+        $('findings').innerHTML = findings.map((f) => `
+            <div class="finding d-flex flex-column flex-sm-row gap-2 gap-sm-3">
+                <div><span class="source-label source-${f.source}">${LABELS[f.source]}</span></div>
+                <div class="flex-grow-1">
+                    <div class="fw-semibold">${esc(f.message)}</div>
+                    <div class="small text-muted-ts mt-1"><i class="bi bi-wrench me-1"></i>${esc(actionFor(f))}</div>
+                </div>
+            </div>`).join('');
+    }
+    renderFleet(findings);
+}
+
+function renderErrors(body, name) {
+    $('result-meta').textContent = name || '';
+    setHeadline('danger', 'bi-x-circle', 'Dosyada hata var, analiz yapılmadı.', '');
+    $('findings').innerHTML = '';
+    $('error-list').innerHTML = body.errors.map((e) => `<li>${esc(e)}</li>`).join('');
+    const hidden = (body.total_errors || body.errors.length) - body.errors.length;
+    $('error-more').textContent = hidden > 0 ? `… ve ${hidden} hata daha.` : '';
+    show('error-more', hidden > 0);
+    show('errors', true);
+    show('fleet-card', false);
+}
+
+function renderFleet(findings) {
+    if (!fleet.otobusler.length) return;
+    const stationDown = findings.some((f) => f.source === 'istasyon');
+    const station = `
+        <div class="col-sm-6 col-lg-3">
+            <div class="unit-box ${stationDown ? 'down' : ''}">
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-semibold"><i class="bi bi-broadcast-pin me-1"></i>Ana istasyon</span>
+                </div>
+                <span class="source-label ${stationDown ? 'source-istasyon' : 'source-ok'} mt-2">${stationDown ? 'Arıza var' : 'Sorun yok'}</span>
+            </div>
+        </div>`;
+    const buses = fleet.otobusler.map((bus) => {
+        const own = findings.filter((f) => f.bus === bus);
+        const busDown = own.some((f) => f.source === 'otobus');
+        const bad = new Set(own.flatMap((f) => f.sensors));
+        const status = busDown ? ['source-otobus', 'Otobüs arızası'] : bad.size ? ['source-sensor', 'Sensör arızası'] : ['source-ok', 'Sorun yok'];
+        const chips = fleet.sensorler.map((s) => {
+            if (bad.has(s)) return `<span class="sensor-chip source-sensor">${esc(s)}: sensör arızası</span>`;
+            if (busDown) return `<span class="sensor-chip source-otobus">${esc(s)}: otobüs kaynaklı kesinti</span>`;
+            return `<span class="sensor-chip source-ok">${esc(s)}: sorun yok</span>`;
+        }).join('');
+        const stationNote = stationDown
+            ? '<div class="small text-muted-ts mt-2">İstasyon arızası sırasında bu otobüsten de veri gelmedi.</div>' : '';
+        return `
+            <div class="col-sm-6 col-lg-3">
+                <div class="unit-box ${busDown || bad.size ? 'down' : ''}">
+                    <div class="fw-semibold"><i class="bi bi-bus-front me-1"></i>${esc(bus)} otobüsü</div>
+                    <span class="source-label ${status[0]} mt-2">${status[1]}</span>
+                    <div class="mt-2">${chips}</div>
+                    ${stationNote}
+                </div>
+            </div>`;
+    }).join('');
+    $('fleet-grid').innerHTML = station + buses;
+    show('fleet-card', true);
+}
+
+// ------------------------------------------------------------ Senaryolar
+function rows(buses, sensors, start, end) {
+    return buses.flatMap((b) => sensors.map((s) => `${b},${s},${start},${end}`));
+}
+
+const SCENARIOS = [
+    { key: 'istasyon', label: 'Ana istasyon arızası', build: (f) => rows(f.otobusler, f.sensorler, '00:00:05', '00:00:09') },
+    { key: 'otobus', label: 'Tek otobüs arızası', build: (f) => rows([f.otobusler[0]], f.sensorler, '00:00:05', '00:00:09') },
+    { key: 'sensor', label: 'Tek sensör arızası', build: (f) => rows([f.otobusler[0]], [f.sensorler.at(-1)], '00:00:05', '00:00:09') },
+    { key: 'kismi', label: 'Kısmen çakışan kesintiler', build: (f) => [
+        ...rows([f.otobusler[0]], [f.sensorler[0]], '00:00:02', '00:00:09'),
+        ...rows([f.otobusler[0]], f.sensorler.slice(1), '00:00:05', '00:00:12')] },
+    { key: 'hatali', label: 'Hatalı dosya', build: (f) => [
+        `${f.otobusler[0]},${f.sensorler[0]},00:00:02,00:00:09`,
+        `${f.otobusler[0]},${f.sensorler[0]},99:88:77,00:00:09`,
+        `B99,${f.sensorler[0]},00:00:02,00:00:09`,
+        `${f.otobusler[0]},${f.sensorler[0]},00:00:09,00:00:02`] }
+];
+
+function renderScenarios() {
+    $('scenario-buttons').innerHTML = SCENARIOS.map((s) =>
+        `<button type="button" class="btn btn-outline-secondary btn-sm" data-scenario="${s.key}">${esc(s.label)}</button>`).join('');
+    document.querySelectorAll('[data-scenario]').forEach((btn) => btn.addEventListener('click', () => {
+        const s = SCENARIOS.find((x) => x.key === btn.dataset.scenario);
+        analyze(['otobus,sensor,baslangic,bitis', ...s.build(fleet)].join('\n') + '\n', `senaryo_${s.key}.csv`);
+    }));
+}
+
+// ------------------------------------------------------------ Başlangıç
+async function init() {
+    try {
+        const response = await fetch('/api/fleet');
+        if (!response.ok) throw new Error();
+        fleet = await response.json();
+        $('server-status').className = 'badge rounded-pill text-bg-light border fw-normal';
+        $('server-status').innerHTML = '<i class="bi bi-circle-fill text-success" style="font-size:.55rem;"></i> Sistem hazır';
+        $('fleet-names').textContent = `otobüsler ${fleet.otobusler.join(', ')}; sensörler ${fleet.sensorler.join(', ')}`;
+        renderScenarios();
+    } catch (err) {
+        $('server-status').className = 'badge rounded-pill text-bg-danger fw-normal';
+        $('server-status').innerHTML = '<i class="bi bi-exclamation-circle"></i> Sunucuya ulaşılamıyor';
+    }
+
+    $('file-input').addEventListener('change', (e) => { analyzeFile(e.target.files[0]); e.target.value = ''; });
+    $('try-sample').addEventListener('click', async () => {
+        const response = await fetch('/ornek.csv');
+        analyze(await response.text(), 'ornek.csv');
+    });
+    $('run-editor').addEventListener('click', () => analyze($('csv-editor').value, 'duzenlenen_veri.csv'));
+
+    const zone = $('drop-zone');
+    zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('active'); });
+    zone.addEventListener('dragleave', () => zone.classList.remove('active'));
+    zone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        zone.classList.remove('active');
+        analyzeFile(e.dataTransfer.files[0]);
+    });
+}
+
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
