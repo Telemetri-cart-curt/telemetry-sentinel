@@ -53,7 +53,7 @@
 <body>
 
 <nav class="navbar bg-white border-bottom">
-    <div class="container" style="max-width: 980px;">
+    <div class="container" style="max-width: 1180px;">
         <span class="navbar-brand d-flex align-items-center gap-2 mb-0">
             <i class="bi bi-broadcast text-primary fs-4"></i>
             <span>
@@ -67,7 +67,9 @@
     </div>
 </nav>
 
-<main class="container py-4" style="max-width: 980px;">
+<main class="container py-4" style="max-width: 1180px;">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-8">
 
     <!-- NASIL ÇALIŞIR -->
     <section class="mb-4">
@@ -216,6 +218,35 @@ B1,S2,00:00:05,00:00:12</pre>
             </div>
         </div>
     </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card">
+                <div class="card-body p-4">
+                    <h2 class="h6 fw-semibold mb-1"><i class="bi bi-folder-symlink me-1 text-primary"></i> Örnek Test Dosyaları</h2>
+                    <p class="small text-muted-ts mb-3">Aşağıdaki 4 test dosyasını ayrı ayrı bilgisayarınıza indirip yükleyerek deneyebilirsiniz.</p>
+                    <div class="d-grid gap-2">
+                        <a href="/ornekler/1_dogru_dosya.csv" download="1_dogru_dosya.csv" class="btn btn-outline-secondary btn-sm text-start d-flex align-items-center justify-content-between">
+                            <span class="text-truncate"><i class="bi bi-file-earmark-spreadsheet text-success me-2"></i>1_dogru_dosya.csv</span>
+                            <i class="bi bi-download ms-2"></i>
+                        </a>
+                        <a href="/ornekler/2_hatali_dosya.csv" download="2_hatali_dosya.csv" class="btn btn-outline-secondary btn-sm text-start d-flex align-items-center justify-content-between">
+                            <span class="text-truncate"><i class="bi bi-file-earmark-excel text-danger me-2"></i>2_hatali_dosya.csv</span>
+                            <i class="bi bi-download ms-2"></i>
+                        </a>
+                        <a href="/ornekler/3_csv_olmayan_dosya.txt" download="3_csv_olmayan_dosya.txt" class="btn btn-outline-secondary btn-sm text-start d-flex align-items-center justify-content-between">
+                            <span class="text-truncate"><i class="bi bi-file-earmark-text text-muted me-2"></i>3_csv_olmayan_dosya.txt</span>
+                            <i class="bi bi-download ms-2"></i>
+                        </a>
+                        <a href="/ornekler/4_turkce_excel_ilk_satir_bos.csv" download="4_turkce_excel_ilk_satir_bos.csv" class="btn btn-outline-secondary btn-sm text-start d-flex align-items-center justify-content-between">
+                            <span class="text-truncate"><i class="bi bi-file-earmark-spreadsheet text-primary me-2"></i>4_turkce_excel_ilk_satir_bos.csv</span>
+                            <i class="bi bi-download ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -225,7 +256,173 @@ B1,S2,00:00:05,00:00:12</pre>
 
 const LABELS = { istasyon: 'Ana istasyon', otobus: 'Otobüs', sensor: 'Sensör' };
 let fleet = { otobusler: [], sensorler: [] };
+let useLocalEngine = false;
 const $ = (id) => document.getElementById(id);
+
+// ------------------------------------------------------------ İstemci tarafı yedek karar motoru (statik sunucu için)
+const LOCAL_HEADER = ['otobus', 'sensor', 'baslangic', 'bitis'];
+const LOCAL_TIME_RE = /^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$/;
+const LOCAL_MAX_ROWS = 100000;
+const LOCAL_MAX_ERRORS = 20;
+
+function formatTimeLocal(sec) {
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = sec % 60;
+    return [h, m, s].map((v) => String(v).padStart(2, '0')).join(':');
+}
+
+function parseTimeLocal(text) {
+    const m = LOCAL_TIME_RE.exec(text.trim());
+    if (!m) throw new Error(`geçersiz zaman '${text}' (beklenen biçim SS:DD:ss)`);
+    return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+}
+
+function analyzeLocal(text) {
+    const t0 = performance.now();
+    const clean = text.replace(/^\uFEFF/, '');
+    const rawLines = clean.split(/\r?\n/);
+    const firstLine = rawLines.find((l) => l.trim()) || '';
+    const delim = (firstLine.includes(';') && !firstLine.includes(',')) ? ';' : ',';
+    const rows = [];
+    for (let i = 0; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        if (!line.trim()) continue;
+        const cells = line.split(delim).map((c) => c.trim());
+        if (cells.some((c) => c.length > 0)) rows.push({ line: i + 1, cells });
+    }
+    if (!rows.length) return { ok: false, errors: ['Dosya boş.'], total_errors: 1 };
+
+    const hdr = rows[0];
+    if (hdr.cells.length !== LOCAL_HEADER.length || hdr.cells.some((c, idx) => c.toLowerCase() !== LOCAL_HEADER[idx])) {
+        return { ok: false, errors: [`${hdr.line}. satır: başlık satırı '${LOCAL_HEADER.join(',')}' olmalı`], total_errors: 1 };
+    }
+    if (rows.length - 1 > LOCAL_MAX_ROWS) {
+        return { ok: false, errors: [`En fazla ${LOCAL_MAX_ROWS} kayıt yüklenebilir.`], total_errors: 1 };
+    }
+
+    const busSet = new Set(fleet.otobusler);
+    const sensorSet = new Set(fleet.sensorler);
+    const outages = [];
+    const errors = [];
+
+    for (let i = 1; i < rows.length; i++) {
+        const { line, cells } = rows[i];
+        try {
+            if (cells.length !== 4) throw new Error(`4 sütun bekleniyor, ${cells.length} bulundu`);
+            const [bus, sensor, startText, endText] = cells;
+            if (!busSet.has(bus)) throw new Error(`tanımsız otobüs '${bus}'`);
+            if (!sensorSet.has(sensor)) throw new Error(`tanımsız sensör '${sensor}'`);
+            const start = parseTimeLocal(startText);
+            const end = parseTimeLocal(endText);
+            if (start >= end) throw new Error('başlangıç zamanı bitişten küçük olmalı');
+            outages.push({ bus, sensor, start, end, line });
+        } catch (err) {
+            errors.push({ line, text: `${line}. satır: ${err.message}` });
+        }
+    }
+
+    const bySensor = new Map();
+    for (const o of outages) {
+        const k = `${o.bus}\0${o.sensor}`;
+        if (!bySensor.has(k)) bySensor.set(k, []);
+        bySensor.get(k).push(o);
+    }
+    for (const items of bySensor.values()) {
+        items.sort((a, b) => a.start - b.start);
+        for (let i = 1; i < items.length; i++) {
+            if (items[i].start < items[i - 1].end) {
+                errors.push({
+                    line: items[i].line,
+                    text: `${items[i].line}. satır: ${items[i].bus}-${items[i].sensor} kaydı ${items[i - 1].line}. satırdaki kayıtla çakışıyor`
+                });
+            }
+        }
+    }
+
+    if (errors.length) {
+        errors.sort((a, b) => a.line - b.line);
+        return { ok: false, errors: errors.slice(0, LOCAL_MAX_ERRORS).map((e) => e.text), total_errors: errors.length };
+    }
+
+    const events = new Map();
+    for (const o of outages) {
+        if (!events.has(o.start)) events.set(o.start, []);
+        if (!events.has(o.end)) events.set(o.end, []);
+        events.get(o.start).push([o.bus, o.sensor, 1]);
+        events.get(o.end).push([o.bus, o.sensor, -1]);
+    }
+    const times = Array.from(events.keys()).sort((a, b) => a - b);
+    const active = new Map();
+    const rawFindings = [];
+
+    for (let i = 0; i < times.length - 1; i++) {
+        const cur = times[i], next = times[i + 1];
+        for (const [bus, sensor, delta] of events.get(cur)) {
+            const k = `${bus}\0${sensor}`;
+            const val = (active.get(k) || 0) + delta;
+            if (val <= 0) active.delete(k); else active.set(k, val);
+        }
+        if (!active.size) continue;
+        const down = new Map();
+        for (const k of active.keys()) {
+            const [bus, sensor] = k.split('\0');
+            if (!down.has(bus)) down.set(bus, new Set());
+            down.get(bus).add(sensor);
+        }
+        const fullyDown = new Set(fleet.otobusler.filter((b) => {
+            const ds = down.get(b);
+            return ds && fleet.sensorler.every((s) => ds.has(s));
+        }));
+        if (fleet.otobusler.length > 1 && fullyDown.size === fleet.otobusler.length) {
+            rawFindings.push({ start: cur, end: next, source: 'istasyon', bus: null, sensors: [] });
+        } else {
+            for (const b of fleet.otobusler) {
+                if (fullyDown.has(b)) {
+                    rawFindings.push({ start: cur, end: next, source: 'otobus', bus: b, sensors: [] });
+                } else if (down.has(b)) {
+                    const sensors = fleet.sensorler.filter((s) => down.get(b).has(s));
+                    rawFindings.push({ start: cur, end: next, source: 'sensor', bus: b, sensors });
+                }
+            }
+        }
+    }
+
+    const merged = [];
+    const lastIdx = new Map();
+    for (const f of rawFindings) {
+        const k = `${f.source}\0${f.bus || ''}\0${f.sensors.join(',')}`;
+        const idx = lastIdx.get(k);
+        if (idx !== undefined && merged[idx].end === f.start) {
+            merged[idx].end = f.end;
+        } else {
+            lastIdx.set(k, merged.length);
+            merged.push({ ...f });
+        }
+    }
+
+    const summary = { istasyon: 0, otobus: 0, sensor: 0 };
+    const findings = merged.map((f) => {
+        summary[f.source]++;
+        const win = `${formatTimeLocal(f.start)}–${formatTimeLocal(f.end)}`;
+        let message;
+        if (f.source === 'istasyon') message = `${win} arası sorun ana istasyonda.`;
+        else if (f.source === 'otobus') message = `${win} arası sorun ${f.bus} otobüsünde.`;
+        else {
+            const noun = f.sensors.length === 1 ? 'sensöründe' : 'sensörlerinde';
+            message = `${win} arası sorun ${f.bus} otobüsünün ${f.sensors.join(', ')} ${noun}.`;
+        }
+        return { ...f, message };
+    });
+
+    return {
+        ok: true,
+        record_count: outages.length,
+        elapsed_ms: Math.max(1, Math.round(performance.now() - t0)),
+        findings,
+        summary
+    };
+}
 
 function esc(value) {
     return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -239,18 +436,29 @@ async function analyze(text, fileName) {
     let name = fileName || 'kesinti.csv';
     if (!name.toLowerCase().endsWith('.csv')) name += '.csv';
     $('csv-editor').value = text;
-
-    const form = new FormData();
-    form.append('file', new File([text], name, { type: 'text/csv' }));
     $('loading-file').textContent = name;
     show('loading', true);
     show('result-card', false);
     try {
-        const response = await fetch('/api/analyze', { method: 'POST', body: form });
-        const body = await response.json();
+        let body;
+        if (useLocalEngine) {
+            body = analyzeLocal(text);
+        } else {
+            const form = new FormData();
+            form.append('file', new File([text], name, { type: 'text/csv' }));
+            const response = await fetch('/api/analyze', { method: 'POST', body: form });
+            if (!response.ok && response.status >= 404) {
+                useLocalEngine = true;
+                body = analyzeLocal(text);
+            } else {
+                body = await response.json();
+            }
+        }
         body.ok ? renderResult(body, name) : renderErrors(body, name);
     } catch (err) {
-        renderErrors({ errors: ['Sunucuya ulaşılamadı. Uygulamanın çalıştığından emin olup sayfayı yenileyin.'], total_errors: 1 }, name);
+        useLocalEngine = true;
+        const body = analyzeLocal(text);
+        body.ok ? renderResult(body, name) : renderErrors(body, name);
     } finally {
         show('loading', false);
         show('result-card', true);
@@ -270,7 +478,19 @@ async function analyzeFile(file) {
         show('result-card', true);
         return;
     }
-    analyze(await file.text(), file.name);
+    const buf = new Uint8Array(await file.arrayBuffer());
+    if (buf.includes(0)) {
+        renderErrors({ errors: ['Dosya metin (CSV) dosyası değil.'], total_errors: 1 }, file.name);
+        show('result-card', true);
+        return;
+    }
+    let text;
+    try {
+        text = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    } catch (e) {
+        text = new TextDecoder('windows-1254').decode(buf);
+    }
+    analyze(text, file.name);
 }
 
 // ------------------------------------------------------------ Sonuç
@@ -397,19 +617,46 @@ async function init() {
         const response = await fetch('/api/fleet');
         if (!response.ok) throw new Error();
         fleet = await response.json();
-        $('server-status').className = 'badge rounded-pill text-bg-light border fw-normal';
-        $('server-status').innerHTML = '<i class="bi bi-circle-fill text-success" style="font-size:.55rem;"></i> Sistem hazır';
-        $('fleet-names').textContent = `otobüsler ${fleet.otobusler.join(', ')}; sensörler ${fleet.sensorler.join(', ')}`;
-        renderScenarios();
     } catch (err) {
-        $('server-status').className = 'badge rounded-pill text-bg-danger fw-normal';
-        $('server-status').innerHTML = '<i class="bi bi-exclamation-circle"></i> Sunucuya ulaşılamıyor';
+        useLocalEngine = true;
+        try {
+            const filoResp = await fetch('/filo.json');
+            if (!filoResp.ok) throw new Error();
+            fleet = await filoResp.json();
+        } catch (e2) {
+            fleet = { otobusler: ['B1', 'B2', 'B3'], sensorler: ['S1', 'S2', 'S3'] };
+        }
     }
+    $('server-status').className = 'badge rounded-pill text-bg-light border fw-normal';
+    $('server-status').innerHTML = '<i class="bi bi-circle-fill text-success" style="font-size:.55rem;"></i> Sistem hazır';
+    $('fleet-names').textContent = `otobüsler ${fleet.otobusler.join(', ')}; sensörler ${fleet.sensorler.join(', ')}`;
+    renderScenarios();
 
     $('file-input').addEventListener('change', (e) => { analyzeFile(e.target.files[0]); e.target.value = ''; });
     $('try-sample').addEventListener('click', async () => {
-        const response = await fetch('/ornek.csv');
-        analyze(await response.text(), 'ornek.csv');
+        try {
+            const response = await fetch('/ornek.csv');
+            if (!response.ok) throw new Error();
+            analyze(await response.text(), 'ornek.csv');
+        } catch (err) {
+            const fallbackCsv = [
+                'otobus,sensor,baslangic,bitis',
+                'B2,S2,00:00:01,00:00:04',
+                'B1,S1,00:00:02,00:00:09',
+                'B1,S2,00:00:05,00:00:12',
+                'B1,S3,00:00:05,00:00:10',
+                'B1,S1,00:00:20,00:00:25',
+                'B1,S2,00:00:20,00:00:25',
+                'B1,S3,00:00:20,00:00:25',
+                'B2,S1,00:00:20,00:00:25',
+                'B2,S2,00:00:20,00:00:25',
+                'B2,S3,00:00:20,00:00:25',
+                'B3,S1,00:00:20,00:00:25',
+                'B3,S2,00:00:20,00:00:25',
+                'B3,S3,00:00:20,00:00:25'
+            ].join('\n');
+            analyze(fallbackCsv, 'ornek.csv');
+        }
     });
     $('run-editor').addEventListener('click', () => analyze($('csv-editor').value, 'duzenlenen_veri.csv'));
 

@@ -60,6 +60,15 @@ def sample_csv():
     return FileResponse(BASE_DIR / "ornek.csv", media_type="text/csv", filename="ornek.csv")
 
 
+@app.get("/ornekler/{filename}", include_in_schema=False)
+def sample_file(filename: str):
+    samples_dir = (BASE_DIR / "ornekler").resolve()
+    target = (samples_dir / filename).resolve()
+    if target.parent != samples_dir or not target.is_file():
+        return error_response(404, "Örnek dosya bulunamadı.")
+    return FileResponse(target, filename=target.name)
+
+
 @app.get("/api/fleet")
 def fleet_info():
     """filo.json içeriğini döndürür (arayüz otobüs ve sensör kartlarını buna göre çizer)."""
