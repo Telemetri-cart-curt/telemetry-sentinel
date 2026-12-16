@@ -97,12 +97,6 @@ def test_ayrac_yalnizca_ilk_satira_gore_secilir(fleet):
     assert errors == ["2. satır: geçersiz zaman '00:00:09,5' (beklenen biçim SS:DD:ss)"]
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="BULGU-1: ';' ayraçlı dosya boş satırla başlarsa ayraç ',' seçiliyor ve "
-           "dosya reddediliyor (README: boş satırlar yok sayılır, Excel ';' desteklenir). "
-           "Düzeltme sonrası bu işaret kaldırılmalı.",
-)
 def test_bos_satirla_baslayan_noktali_virgullu_dosya(fleet):
     """Hedef: mutant 138 (and -> or). Beklenen sonuç gereksinimden türetilmiştir."""
     text = "\notobus;sensor;baslangic;bitis\nB1;S1;00:00:02;00:00:09\n"

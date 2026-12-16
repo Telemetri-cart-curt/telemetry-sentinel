@@ -127,8 +127,8 @@ def format_time(total_seconds):
 # --------------------------------------------------------------------------
 
 def _detect_delimiter(text):
-    """Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer."""
-    first_line = text.split("\n", 1)[0]
+    """Türkçe Excel noktalı virgül kullandığı için ayracı ilk boş olmayan satırdan seçer."""
+    first_line = next((line for line in text.split("\n") if line.strip()), "")
     if ";" in first_line and "," not in first_line:
         return ";"
     return ","

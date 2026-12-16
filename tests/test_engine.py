@@ -126,6 +126,14 @@ def test_istasyondan_sonra_bir_otobus_devam_ediyor(fleet):
     ]
 
 
+def test_tek_otobuslu_filoda_kismi_kesinti_sensor_arizasidir():
+    """Beyaz kutu, Aşama 3 Y4 yolu: tek otobüslü filoda sensörlerin yalnızca bir
+    kısmı kesikse istasyon ve otobüs kuralları atlanır, sonuç sensör arızasıdır."""
+    single = Fleet(buses=("B1",), sensors=ALL)
+    outages = outages_for("B1", ("S1", "S3"), 2, 9)
+    assert result(outages, single) == [(2, 9, SENSOR, "B1", ("S1", "S3"))]
+
+
 def test_tek_otobuslu_filoda_istasyon_karari_verilmez():
     single = Fleet(buses=("B1",), sensors=("S1", "S2"))
     outages = outages_for("B1", ("S1", "S2"), 0, 4)
