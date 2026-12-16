@@ -1,0 +1,54 @@
+UYUŞUYOR   Python 3.14.4, pytest 9.2.0  <- asama1_pytest_v.txt
+UYUŞUYOR   Faz 4 öncesi 83 test geçti  <- asama1_pytest_v.txt
+UYUŞUYOR   src 196 satır, 74 dal, %100  <- asama1_coverage.txt
+UYUŞUYOR   flake8 0 bulgu  <- asama1_flake8.txt
+UYUŞUYOR   radon src ortalaması 3,33  <- asama1_radon.txt
+UYUŞUYOR   MI decision_engine 57,29  <- asama1_radon.txt
+UYUŞUYOR   MI parser 51,58  <- asama1_radon.txt
+UYUŞUYOR   main.py önce %94 (48–50, 68–69)  <- asama1_coverage_src_main.txt
+UYUŞUYOR   modül ortalamaları 3,89 / 3,06 / 2,71  <- asama1_radon_modul_ortalama.txt
+UYUŞUYOR   kara kutu 34 test geçti  <- asama2_blackbox_v.txt
+UYUŞUYOR   main.py sonra %97 (68–69)  <- asama2_coverage_src_main.txt
+UYUŞUYOR   yalnız kara kutu: decision_engine %100  <- asama2_coverage_yalniz_blackbox.txt
+UYUŞUYOR   yalnız kara kutu: parser %89  <- asama2_coverage_yalniz_blackbox.txt
+UYUŞUYOR   yalnız kara kutu: main %83  <- asama2_coverage_yalniz_blackbox.txt
+UYUŞUYOR   McCabe '_classify' 5  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe '_segments' 7  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe '_clean_name_list' 4  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe '_parse_row' 5  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe '_find_duplicates' 5  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe 'parse_csv' 5  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe 'analyze_csv' 7  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe _classify - B (10)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe _segments - B (7)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe _clean_name_list - B (7)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe _parse_row - A (5)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe _find_duplicates - A (5)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe parse_csv - A (4)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   McCabe analyze_csv - B (9)  <- asama3_mccabe_radon.txt
+UYUŞUYOR   yol tablosu (mevcut) {'Y1': 15, 'Y10': 5, 'Y3': 8, 'Y5': 10, 'Y8': 11}, Y4 yok  <- asama3_yol_izleme_mevcut.json
+UYUŞUYOR   yol tablosu (blackbox) {'Y1': 8, 'Y10': 2, 'Y3': 8, 'Y5': 3, 'Y8': 4}, Y4 yok  <- asama3_yol_izleme_blackbox.json
+UYUŞUYOR   mutasyon_mevcut: skorlar (152/181)  <- mutasyon_mevcut/mutmut-cache.sqlite
+UYUŞUYOR   mutasyon_mevcut: süre 224 sn  <- mutasyon_mevcut/results.txt
+UYUŞUYOR   mutasyon_tumu: skorlar (152/181)  <- mutasyon_tumu/mutmut-cache.sqlite
+UYUŞUYOR   mutasyon_tumu: süre 300 sn  <- mutasyon_tumu/results.txt
+UYUŞUYOR   mutasyon_tumu_v2: skorlar (164/181)  <- mutasyon_tumu_v2/mutmut-cache.sqlite
+UYUŞUYOR   mutasyon_tumu_v2: süre 335 sn  <- mutasyon_tumu_v2/results.txt
+UYUŞUYOR   hayatta kalan 17 mutant = eşdeğer + kabul edilenler  <- mutasyon_tumu_v2/mutmut-cache.sqlite -> [11, 42, 80, 82, 84, 87, 94, 98, 101, 103, 105, 107, 110, 114, 131, 136, 176]
+UYUŞUYOR   Faz 4 sonrası 124 geçti + 1 xfail  <- asama4_pytest_tumu.txt
+UYUŞUYOR   fuzz: tohum 1, 200.000 girdi, 770 / 1.541  <- asama4_fuzz_delim.txt
+UYUŞUYOR   performans 1000 satır  <- perf_check_cikti.txt
+UYUŞUYOR   performans 10000 satır  <- perf_check_cikti.txt
+UYUŞUYOR   performans 50000 satır  <- perf_check_cikti.txt
+UYUŞUYOR   815,76 ms değeri rapor gövdesinden çıkarıldı  <- faz4_test_raporu.md (Ek A öncesi)
+UYUŞUYOR   CI Python 3.12.16  <- asama6_ci_test_isi.txt
+UYUŞUYOR   CI fastapi 0.166.0  <- asama6_ci_test_isi.txt
+UYUŞUYOR   CI flake8 0, radon 3,33, 124 + 1 xfail, %100, 207 satır  <- asama6_ci_test_isi.txt
+UYUŞUYOR   CI docker işi derlemesi başarılı  <- asama6_ci_docker_isi.txt
+UYUŞUYOR   derleme süresi, imaj boyutu, appuser  <- asama6_devreye_alma.txt
+UYUŞUYOR   sağlık süresi ve uç noktalar  <- asama6_devreye_alma.txt
+UYUŞUYOR   filo.json canlı güncelleme  <- asama6_devreye_alma.txt
+UYUŞUYOR   Docker 29.6.1, Compose v5.2.0  <- ortam_surumler.txt
+UYUŞUYOR   yerel araç sürümleri  <- ortam_surumler.txt
+
+52/52 kontrol rapor ve ham çıktılarla uyuşuyor

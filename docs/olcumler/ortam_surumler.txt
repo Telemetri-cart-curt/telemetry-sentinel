@@ -1,0 +1,23 @@
+$ python --version
+Python 3.14.4
+
+$ pip list (seçilmiş)
+coverage          7.18.0
+fastapi           0.165.2
+flake8            7.5.0
+httpx             0.29.0
+mccabe            0.7.0
+pytest            9.2.0
+pytest-cov        7.1.0
+python-multipart  0.0.34
+radon             6.0.1
+uvicorn           0.56.0
+
+$ docker version
+client=29.6.1 server=29.6.1 os=linux/amd64
+
+$ docker-compose version
+Docker Compose version v5.2.0
+
+$ ver
+Microsoft Windows [Version 10.0.26300.9974]

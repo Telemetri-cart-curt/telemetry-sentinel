@@ -1,0 +1,7 @@
+200000 rastgele girdi (tohum 1); orijinalden farklı sonuç veren girdi sayısı:
+  mutant 130: 9549
+  mutant 136: 770
+  mutant 138: 1541
+  mutant 130 örnek girdi: ';\nxB1;\nS1sensorbitis S1otobusotobus\nB1;S1;00:00:02;00:00:09,5\n'
+  mutant 136 örnek girdi: 'S1,;"\n\nB1;S1;00:00:02;00:00:09\n'
+  mutant 138 örnek girdi: '\notobusbitis;"00:00:09\n\n'

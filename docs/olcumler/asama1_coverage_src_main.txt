@@ -1,0 +1,23 @@
+$ pytest tests/test_engine.py tests/test_parser.py tests/test_api.py --cov=src --cov=main --cov-branch --cov-report=term-missing
+(Faz 4 öncesi durum: yalnızca ilk 83 test; src/ değişmediği için yeniden üretilebilir)
+........................................................................ [ 86%]
+...........                                                              [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\zeyne\Desktop\DERSLER\YKS\telemetry-sentinel-main\telemetry-sentinel-main\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.4-final-0 _______________
+
+Name                     Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------
+main.py                     58      4      6      0    94%   48-50, 68-69
+src\__init__.py              0      0      0      0   100%
+src\decision_engine.py      78      0     30      0   100%
+src\parser.py              118      0     44      0   100%
+--------------------------------------------------------------------
+TOTAL                      254      4     80      0    99%
+Required test coverage of 85.0% reached. Total coverage: 98.80%
+83 passed, 1 warning in 0.95s

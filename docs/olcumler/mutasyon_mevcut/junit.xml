@@ -1,0 +1,897 @@
+<?xml version="1.0" ?>
+<testsuites disabled="0" errors="0" failures="29" tests="181" time="0.0">
+	<testsuite disabled="0" errors="0" failures="29" name="mutmut" skipped="0" tests="181" time="0">
+		<testcase name="Mutant #1" file="src/decision_engine.py" line="19">
+			<system-out>STATION = &quot;istasyon&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #2" file="src/decision_engine.py" line="19">
+			<system-out>STATION = &quot;istasyon&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #3" file="src/decision_engine.py" line="20">
+			<system-out>BUS = &quot;otobus&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #4" file="src/decision_engine.py" line="20">
+			<system-out>BUS = &quot;otobus&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #5" file="src/decision_engine.py" line="21">
+			<system-out>SENSOR = &quot;sensor&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #6" file="src/decision_engine.py" line="21">
+			<system-out>SENSOR = &quot;sensor&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #7" file="src/decision_engine.py" line="23">
+			<failure type="failure" message="bad_survived">--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -20,7 +20,7 @@
+ BUS = &quot;otobus&quot;
+ SENSOR = &quot;sensor&quot;
+ 
+-RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
++RULE_NUMBERS = {STATION: 2, BUS: 2, SENSOR: 3}
+ 
+ 
+ @dataclass(frozen=True)
+</failure>
+			<system-out>RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}</system-out>
+		</testcase>
+		<testcase name="Mutant #8" file="src/decision_engine.py" line="23">
+			<failure type="failure" message="bad_survived">--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -20,7 +20,7 @@
+ BUS = &quot;otobus&quot;
+ SENSOR = &quot;sensor&quot;
+ 
+-RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
++RULE_NUMBERS = {STATION: 1, BUS: 3, SENSOR: 3}
+ 
+ 
+ @dataclass(frozen=True)
+</failure>
+			<system-out>RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}</system-out>
+		</testcase>
+		<testcase name="Mutant #9" file="src/decision_engine.py" line="23">
+			<system-out>RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}</system-out>
+		</testcase>
+		<testcase name="Mutant #10" file="src/decision_engine.py" line="23">
+			<system-out>RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}</system-out>
+		</testcase>
+		<testcase name="Mutant #11" file="src/decision_engine.py" line="26">
+			<failure type="failure" message="bad_survived">--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -23,7 +23,7 @@
+ RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Finding:
+     &quot;&quot;&quot;Bir zaman aralığı için verilen arıza kararı.&quot;&quot;&quot;
+ 
+</failure>
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #12" file="src/decision_engine.py" line="26">
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #13" file="src/decision_engine.py" line="33">
+			<system-out>    bus: str = None</system-out>
+		</testcase>
+		<testcase name="Mutant #14" file="src/decision_engine.py" line="34">
+			<system-out>    sensors: tuple = ()</system-out>
+		</testcase>
+		<testcase name="Mutant #15" file="src/decision_engine.py" line="36">
+			<system-out>    @property</system-out>
+		</testcase>
+		<testcase name="Mutant #16" file="src/decision_engine.py" line="38">
+			<system-out>        return f&quot;{format_time(self.start)}–{format_time(self.end)}&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #17" file="src/decision_engine.py" line="40">
+			<system-out>    @property</system-out>
+		</testcase>
+		<testcase name="Mutant #18" file="src/decision_engine.py" line="43">
+			<system-out>        prefix = f&quot;{self.window} arası sorun&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #19" file="src/decision_engine.py" line="43">
+			<system-out>        prefix = f&quot;{self.window} arası sorun&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #20" file="src/decision_engine.py" line="44">
+			<system-out>        if self.source == STATION:</system-out>
+		</testcase>
+		<testcase name="Mutant #21" file="src/decision_engine.py" line="45">
+			<system-out>            return f&quot;{prefix} ana istasyonda.&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #22" file="src/decision_engine.py" line="46">
+			<system-out>        if self.source == BUS:</system-out>
+		</testcase>
+		<testcase name="Mutant #23" file="src/decision_engine.py" line="47">
+			<system-out>            return f&quot;{prefix} {self.bus} otobüsünde.&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #24" file="src/decision_engine.py" line="48">
+			<system-out>        names = &quot;, &quot;.join(self.sensors)</system-out>
+		</testcase>
+		<testcase name="Mutant #25" file="src/decision_engine.py" line="48">
+			<system-out>        names = &quot;, &quot;.join(self.sensors)</system-out>
+		</testcase>
+		<testcase name="Mutant #26" file="src/decision_engine.py" line="49">
+			<system-out>        noun = &quot;sensöründe&quot; if len(self.sensors) == 1 else &quot;sensörlerinde&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #27" file="src/decision_engine.py" line="49">
+			<system-out>        noun = &quot;sensöründe&quot; if len(self.sensors) == 1 else &quot;sensörlerinde&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #28" file="src/decision_engine.py" line="49">
+			<system-out>        noun = &quot;sensöründe&quot; if len(self.sensors) == 1 else &quot;sensörlerinde&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #29" file="src/decision_engine.py" line="49">
+			<system-out>        noun = &quot;sensöründe&quot; if len(self.sensors) == 1 else &quot;sensörlerinde&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #30" file="src/decision_engine.py" line="49">
+			<system-out>        noun = &quot;sensöründe&quot; if len(self.sensors) == 1 else &quot;sensörlerinde&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #31" file="src/decision_engine.py" line="50">
+			<system-out>        return f&quot;{prefix} {self.bus} otobüsünün {names} {noun}.&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #32" file="src/decision_engine.py" line="53">
+			<system-out>        data = asdict(self)</system-out>
+		</testcase>
+		<testcase name="Mutant #33" file="src/decision_engine.py" line="70">
+			<system-out>    events = defaultdict(list)</system-out>
+		</testcase>
+		<testcase name="Mutant #34" file="src/decision_engine.py" line="72">
+			<system-out>        key = (outage.bus, outage.sensor)</system-out>
+		</testcase>
+		<testcase name="Mutant #35" file="src/decision_engine.py" line="73">
+			<system-out>        events[outage.start].append((key, 1))</system-out>
+		</testcase>
+		<testcase name="Mutant #36" file="src/decision_engine.py" line="74">
+			<system-out>        events[outage.end].append((key, -1))</system-out>
+		</testcase>
+		<testcase name="Mutant #37" file="src/decision_engine.py" line="74">
+			<system-out>        events[outage.end].append((key, -1))</system-out>
+		</testcase>
+		<testcase name="Mutant #38" file="src/decision_engine.py" line="76">
+			<system-out>    active = Counter()</system-out>
+		</testcase>
+		<testcase name="Mutant #39" file="src/decision_engine.py" line="77">
+			<system-out>    times = sorted(events)</system-out>
+		</testcase>
+		<testcase name="Mutant #40" file="src/decision_engine.py" line="78">
+			<system-out>    for current, following in zip(times, times[1:]):</system-out>
+		</testcase>
+		<testcase name="Mutant #41" file="src/decision_engine.py" line="80">
+			<system-out>            active[key] += delta</system-out>
+		</testcase>
+		<testcase name="Mutant #42" file="src/decision_engine.py" line="80">
+			<failure type="failure" message="bad_survived">--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -77,7 +77,7 @@
+     times = sorted(events)
+     for current, following in zip(times, times[1:]):
+         for key, delta in events[current]:
+-            active[key] += delta
++            active[key] -= delta
+             if active[key] == 0:
+                 del active[key]
+         if active:
+</failure>
+			<system-out>            active[key] += delta</system-out>
+		</testcase>
+		<testcase name="Mutant #43" file="src/decision_engine.py" line="81">
+			<system-out>            if active[key] == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #44" file="src/decision_engine.py" line="81">
+			<system-out>            if active[key] == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #45" file="src/decision_engine.py" line="84">
+			<system-out>            down = defaultdict(set)</system-out>
+		</testcase>
+		<testcase name="Mutant #46" file="src/decision_engine.py" line="92">
+			<system-out>    all_sensors = set(fleet.sensors)</system-out>
+		</testcase>
+		<testcase name="Mutant #47" file="src/decision_engine.py" line="93">
+			<system-out>    fully_down = {bus for bus in fleet.buses if down.get(bus, set()) &gt;= all_sensors}</system-out>
+		</testcase>
+		<testcase name="Mutant #48" file="src/decision_engine.py" line="93">
+			<system-out>    fully_down = {bus for bus in fleet.buses if down.get(bus, set()) &gt;= all_sensors}</system-out>
+		</testcase>
+		<testcase name="Mutant #49" file="src/decision_engine.py" line="95">
+			<system-out>    if len(fleet.buses) &gt; 1 and len(fully_down) == len(fleet.buses):</system-out>
+		</testcase>
+		<testcase name="Mutant #50" file="src/decision_engine.py" line="95">
+			<system-out>    if len(fleet.buses) &gt; 1 and len(fully_down) == len(fleet.buses):</system-out>
+		</testcase>
+		<testcase name="Mutant #51" file="src/decision_engine.py" line="95">
+			<system-out>    if len(fleet.buses) &gt; 1 and len(fully_down) == len(fleet.buses):</system-out>
+		</testcase>
+		<testcase name="Mutant #52" file="src/decision_engine.py" line="95">
+			<system-out>    if len(fleet.buses) &gt; 1 and len(fully_down) == len(fleet.buses):</system-out>
+		</testcase>
+		<testcase name="Mutant #53" file="src/decision_engine.py" line="98">
+			<system-out>    findings = []</system-out>
+		</testcase>
+		<testcase name="Mutant #54" file="src/decision_engine.py" line="100">
+			<system-out>        if bus in fully_down:</system-out>
+		</testcase>
+		<testcase name="Mutant #55" file="src/decision_engine.py" line="103">
+			<system-out>            sensors = tuple(s for s in fleet.sensors if s in down[bus])</system-out>
+		</testcase>
+		<testcase name="Mutant #56" file="src/decision_engine.py" line="103">
+			<system-out>            sensors = tuple(s for s in fleet.sensors if s in down[bus])</system-out>
+		</testcase>
+		<testcase name="Mutant #57" file="src/decision_engine.py" line="110">
+			<system-out>    merged = []</system-out>
+		</testcase>
+		<testcase name="Mutant #58" file="src/decision_engine.py" line="111">
+			<system-out>    last_index = {}</system-out>
+		</testcase>
+		<testcase name="Mutant #59" file="src/decision_engine.py" line="113">
+			<system-out>        key = (finding.source, finding.bus, finding.sensors)</system-out>
+		</testcase>
+		<testcase name="Mutant #60" file="src/decision_engine.py" line="114">
+			<system-out>        index = last_index.get(key)</system-out>
+		</testcase>
+		<testcase name="Mutant #61" file="src/decision_engine.py" line="115">
+			<system-out>        if index is not None and merged[index].end == finding.start:</system-out>
+		</testcase>
+		<testcase name="Mutant #62" file="src/decision_engine.py" line="115">
+			<system-out>        if index is not None and merged[index].end == finding.start:</system-out>
+		</testcase>
+		<testcase name="Mutant #63" file="src/decision_engine.py" line="115">
+			<system-out>        if index is not None and merged[index].end == finding.start:</system-out>
+		</testcase>
+		<testcase name="Mutant #64" file="src/decision_engine.py" line="116">
+			<system-out>            merged[index] = replace(merged[index], end=finding.end)</system-out>
+		</testcase>
+		<testcase name="Mutant #65" file="src/decision_engine.py" line="118">
+			<system-out>            last_index[key] = len(merged)</system-out>
+		</testcase>
+		<testcase name="Mutant #66" file="src/decision_engine.py" line="125">
+			<system-out>    raw = []</system-out>
+		</testcase>
+		<testcase name="Mutant #67" file="src/decision_engine.py" line="133">
+			<system-out>    counts = Counter(f.source for f in findings)</system-out>
+		</testcase>
+		<testcase name="Mutant #68" file="src/decision_engine.py" line="134">
+			<system-out>    return {source: counts.get(source, 0) for source in (STATION, BUS, SENSOR)}</system-out>
+		</testcase>
+		<testcase name="Mutant #69" file="src/parser.py" line="21">
+			<system-out>HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #70" file="src/parser.py" line="21">
+			<system-out>HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #71" file="src/parser.py" line="21">
+			<system-out>HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #72" file="src/parser.py" line="21">
+			<system-out>HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #73" file="src/parser.py" line="21">
+			<system-out>HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #74" file="src/parser.py" line="22">
+			<system-out>TIME_PATTERN = re.compile(r&quot;^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #75" file="src/parser.py" line="22">
+			<system-out>TIME_PATTERN = re.compile(r&quot;^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #76" file="src/parser.py" line="23">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -20,7 +20,7 @@
+ 
+ HEADER = (&quot;otobus&quot;, &quot;sensor&quot;, &quot;baslangic&quot;, &quot;bitis&quot;)
+ TIME_PATTERN = re.compile(r&quot;^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$&quot;)
+-MAX_ROWS = 100_000
++MAX_ROWS = 100001
+ MAX_REPORTED_ERRORS = 20
+ 
+ 
+</failure>
+			<system-out>MAX_ROWS = 100_000</system-out>
+		</testcase>
+		<testcase name="Mutant #77" file="src/parser.py" line="23">
+			<system-out>MAX_ROWS = 100_000</system-out>
+		</testcase>
+		<testcase name="Mutant #78" file="src/parser.py" line="24">
+			<system-out>MAX_REPORTED_ERRORS = 20</system-out>
+		</testcase>
+		<testcase name="Mutant #79" file="src/parser.py" line="24">
+			<system-out>MAX_REPORTED_ERRORS = 20</system-out>
+		</testcase>
+		<testcase name="Mutant #80" file="src/parser.py" line="27">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -24,7 +24,7 @@
+ MAX_REPORTED_ERRORS = 20
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Fleet:
+     &quot;&quot;&quot;Filodaki otobüsler ve her otobüste bulunan sensörler (otobüsler özdeş).&quot;&quot;&quot;
+ 
+</failure>
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #81" file="src/parser.py" line="27">
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #82" file="src/parser.py" line="35">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -32,7 +32,7 @@
+     sensors: tuple
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Outage:
+     &quot;&quot;&quot;Bir sensörde [start, end) aralığında yaşanan veri kesintisi (saniye).&quot;&quot;&quot;
+ 
+</failure>
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #83" file="src/parser.py" line="35">
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #84" file="src/parser.py" line="43">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -40,7 +40,7 @@
+     sensor: str
+     start: int
+     end: int
+-    line: int = field(default=0, compare=False)
++    line: int = field(default=1, compare=False)
+ 
+ 
+ @dataclass(frozen=True)
+</failure>
+			<system-out>    line: int = field(default=0, compare=False)</system-out>
+		</testcase>
+		<testcase name="Mutant #85" file="src/parser.py" line="43">
+			<system-out>    line: int = field(default=0, compare=False)</system-out>
+		</testcase>
+		<testcase name="Mutant #86" file="src/parser.py" line="43">
+			<system-out>    line: int = field(default=0, compare=False)</system-out>
+		</testcase>
+		<testcase name="Mutant #87" file="src/parser.py" line="46">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -43,7 +43,7 @@
+     line: int = field(default=0, compare=False)
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class RowError:
+     &quot;&quot;&quot;Kullanıcıya gösterilecek, satır numaralı hata.&quot;&quot;&quot;
+ 
+</failure>
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #88" file="src/parser.py" line="46">
+			<system-out>@dataclass(frozen=True)</system-out>
+		</testcase>
+		<testcase name="Mutant #89" file="src/parser.py" line="54">
+			<system-out>        if self.line == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #90" file="src/parser.py" line="54">
+			<system-out>        if self.line == 0:</system-out>
+		</testcase>
+		<testcase name="Mutant #91" file="src/parser.py" line="56">
+			<system-out>        return f&quot;{self.line}. satır: {self.message}&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #92" file="src/parser.py" line="67">
+			<system-out>        self.errors = errors[:MAX_REPORTED_ERRORS]</system-out>
+		</testcase>
+		<testcase name="Mutant #93" file="src/parser.py" line="68">
+			<system-out>        self.total = len(errors)</system-out>
+		</testcase>
+		<testcase name="Mutant #94" file="src/parser.py" line="69">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -66,7 +66,7 @@
+     def __init__(self, errors):
+         self.errors = errors[:MAX_REPORTED_ERRORS]
+         self.total = len(errors)
+-        super().__init__(&quot;; &quot;.join(str(e) for e in self.errors))
++        super().__init__(&quot;XX; XX&quot;.join(str(e) for e in self.errors))
+ 
+ 
+ # --------------------------------------------------------------------------
+</failure>
+			<system-out>        super().__init__(&quot;; &quot;.join(str(e) for e in self.errors))</system-out>
+		</testcase>
+		<testcase name="Mutant #95" file="src/parser.py" line="77">
+			<system-out>    if not isinstance(value, list) or not value:</system-out>
+		</testcase>
+		<testcase name="Mutant #96" file="src/parser.py" line="77">
+			<system-out>    if not isinstance(value, list) or not value:</system-out>
+		</testcase>
+		<testcase name="Mutant #97" file="src/parser.py" line="77">
+			<system-out>    if not isinstance(value, list) or not value:</system-out>
+		</testcase>
+		<testcase name="Mutant #98" file="src/parser.py" line="78">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -75,7 +75,7 @@
+ 
+ def _clean_name_list(value, key):
+     if not isinstance(value, list) or not value:
+-        raise FleetError(f&quot;filo.json: '{key}' boş olmayan bir liste olmalı&quot;)
++        raise FleetError(f&quot;XXfilo.json: '{key}' boş olmayan bir liste olmalıXX&quot;)
+     names = [str(item).strip() for item in value]
+     if any(not name for name in names):
+         raise FleetError(f&quot;filo.json: '{key}' içinde boş isim var&quot;)
+</failure>
+			<system-out>        raise FleetError(f&quot;filo.json: '{key}' boş olmayan bir liste olmalı&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #99" file="src/parser.py" line="79">
+			<system-out>    names = [str(item).strip() for item in value]</system-out>
+		</testcase>
+		<testcase name="Mutant #100" file="src/parser.py" line="80">
+			<system-out>    if any(not name for name in names):</system-out>
+		</testcase>
+		<testcase name="Mutant #101" file="src/parser.py" line="81">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -78,7 +78,7 @@
+         raise FleetError(f&quot;filo.json: '{key}' boş olmayan bir liste olmalı&quot;)
+     names = [str(item).strip() for item in value]
+     if any(not name for name in names):
+-        raise FleetError(f&quot;filo.json: '{key}' içinde boş isim var&quot;)
++        raise FleetError(f&quot;XXfilo.json: '{key}' içinde boş isim varXX&quot;)
+     if len(set(names)) != len(names):
+         raise FleetError(f&quot;filo.json: '{key}' içinde tekrar eden isim var&quot;)
+     return tuple(names)
+</failure>
+			<system-out>        raise FleetError(f&quot;filo.json: '{key}' içinde boş isim var&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #102" file="src/parser.py" line="82">
+			<system-out>    if len(set(names)) != len(names):</system-out>
+		</testcase>
+		<testcase name="Mutant #103" file="src/parser.py" line="83">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -80,7 +80,7 @@
+     if any(not name for name in names):
+         raise FleetError(f&quot;filo.json: '{key}' içinde boş isim var&quot;)
+     if len(set(names)) != len(names):
+-        raise FleetError(f&quot;filo.json: '{key}' içinde tekrar eden isim var&quot;)
++        raise FleetError(f&quot;XXfilo.json: '{key}' içinde tekrar eden isim varXX&quot;)
+     return tuple(names)
+ 
+ 
+</failure>
+			<system-out>        raise FleetError(f&quot;filo.json: '{key}' içinde tekrar eden isim var&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #104" file="src/parser.py" line="89">
+			<system-out>    if not isinstance(data, dict):</system-out>
+		</testcase>
+		<testcase name="Mutant #105" file="src/parser.py" line="90">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -87,7 +87,7 @@
+ def fleet_from_dict(data):
+     &quot;&quot;&quot;Sözlükten Fleet nesnesi üretir ve doğrular.&quot;&quot;&quot;
+     if not isinstance(data, dict):
+-        raise FleetError(&quot;filo.json bir JSON nesnesi olmalı&quot;)
++        raise FleetError(&quot;XXfilo.json bir JSON nesnesi olmalıXX&quot;)
+     buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)
+     sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)
+     return Fleet(buses=buses, sensors=sensors)
+</failure>
+			<system-out>        raise FleetError(&quot;filo.json bir JSON nesnesi olmalı&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #106" file="src/parser.py" line="91">
+			<system-out>    buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #107" file="src/parser.py" line="91">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -88,7 +88,7 @@
+     &quot;&quot;&quot;Sözlükten Fleet nesnesi üretir ve doğrular.&quot;&quot;&quot;
+     if not isinstance(data, dict):
+         raise FleetError(&quot;filo.json bir JSON nesnesi olmalı&quot;)
+-    buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)
++    buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;XXotobuslerXX&quot;)
+     sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)
+     return Fleet(buses=buses, sensors=sensors)
+ 
+</failure>
+			<system-out>    buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #108" file="src/parser.py" line="91">
+			<system-out>    buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #109" file="src/parser.py" line="92">
+			<system-out>    sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #110" file="src/parser.py" line="92">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -89,7 +89,7 @@
+     if not isinstance(data, dict):
+         raise FleetError(&quot;filo.json bir JSON nesnesi olmalı&quot;)
+     buses = _clean_name_list(data.get(&quot;otobusler&quot;), &quot;otobusler&quot;)
+-    sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)
++    sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;XXsensorlerXX&quot;)
+     return Fleet(buses=buses, sensors=sensors)
+ 
+ 
+</failure>
+			<system-out>    sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #111" file="src/parser.py" line="92">
+			<system-out>    sensors = _clean_name_list(data.get(&quot;sensorler&quot;), &quot;sensorler&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #112" file="src/parser.py" line="99">
+			<system-out>        data = json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #113" file="src/parser.py" line="99">
+			<system-out>        data = json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #114" file="src/parser.py" line="101">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -98,7 +98,7 @@
+     try:
+         data = json.loads(Path(path).read_text(encoding=&quot;utf-8&quot;))
+     except (OSError, json.JSONDecodeError) as exc:
+-        raise FleetError(f&quot;filo.json okunamadı: {exc}&quot;) from exc
++        raise FleetError(f&quot;XXfilo.json okunamadı: {exc}XX&quot;) from exc
+     return fleet_from_dict(data)
+ 
+ 
+</failure>
+			<system-out>        raise FleetError(f&quot;filo.json okunamadı: {exc}&quot;) from exc</system-out>
+		</testcase>
+		<testcase name="Mutant #115" file="src/parser.py" line="111">
+			<system-out>    match = TIME_PATTERN.match(text.strip())</system-out>
+		</testcase>
+		<testcase name="Mutant #116" file="src/parser.py" line="112">
+			<system-out>    if not match:</system-out>
+		</testcase>
+		<testcase name="Mutant #117" file="src/parser.py" line="113">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -110,7 +110,7 @@
+     &quot;&quot;&quot;'SS:DD:ss' biçimindeki zamanı gün başından itibaren saniyeye çevirir.&quot;&quot;&quot;
+     match = TIME_PATTERN.match(text.strip())
+     if not match:
+-        raise ValueError(f&quot;geçersiz zaman '{text}' (beklenen biçim SS:DD:ss)&quot;)
++        raise ValueError(f&quot;XXgeçersiz zaman '{text}' (beklenen biçim SS:DD:ss)XX&quot;)
+     hours, minutes, seconds = (int(part) for part in match.groups())
+     return hours * 3600 + minutes * 60 + seconds
+ 
+</failure>
+			<system-out>        raise ValueError(f&quot;geçersiz zaman '{text}' (beklenen biçim SS:DD:ss)&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #118" file="src/parser.py" line="114">
+			<system-out>    hours, minutes, seconds = (int(part) for part in match.groups())</system-out>
+		</testcase>
+		<testcase name="Mutant #119" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #120" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #121" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #122" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #123" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #124" file="src/parser.py" line="115">
+			<system-out>    return hours * 3600 + minutes * 60 + seconds</system-out>
+		</testcase>
+		<testcase name="Mutant #125" file="src/parser.py" line="120">
+			<system-out>    hours, rest = divmod(total_seconds, 3600)</system-out>
+		</testcase>
+		<testcase name="Mutant #126" file="src/parser.py" line="120">
+			<system-out>    hours, rest = divmod(total_seconds, 3600)</system-out>
+		</testcase>
+		<testcase name="Mutant #127" file="src/parser.py" line="121">
+			<system-out>    minutes, seconds = divmod(rest, 60)</system-out>
+		</testcase>
+		<testcase name="Mutant #128" file="src/parser.py" line="121">
+			<system-out>    minutes, seconds = divmod(rest, 60)</system-out>
+		</testcase>
+		<testcase name="Mutant #129" file="src/parser.py" line="122">
+			<system-out>    return f&quot;{hours:02d}:{minutes:02d}:{seconds:02d}&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #130" file="src/parser.py" line="131">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -128,7 +128,7 @@
+ 
+ def _detect_delimiter(text):
+     &quot;&quot;&quot;Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer.&quot;&quot;&quot;
+-    first_line = text.split(&quot;\n&quot;, 1)[0]
++    first_line = text.split(&quot;XX\nXX&quot;, 1)[0]
+     if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:
+         return &quot;;&quot;
+     return &quot;,&quot;
+</failure>
+			<system-out>    first_line = text.split(&quot;\n&quot;, 1)[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #131" file="src/parser.py" line="131">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -128,7 +128,7 @@
+ 
+ def _detect_delimiter(text):
+     &quot;&quot;&quot;Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer.&quot;&quot;&quot;
+-    first_line = text.split(&quot;\n&quot;, 1)[0]
++    first_line = text.split(&quot;\n&quot;, 2)[0]
+     if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:
+         return &quot;;&quot;
+     return &quot;,&quot;
+</failure>
+			<system-out>    first_line = text.split(&quot;\n&quot;, 1)[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #132" file="src/parser.py" line="131">
+			<system-out>    first_line = text.split(&quot;\n&quot;, 1)[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #133" file="src/parser.py" line="131">
+			<system-out>    first_line = text.split(&quot;\n&quot;, 1)[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #134" file="src/parser.py" line="132">
+			<system-out>    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:</system-out>
+		</testcase>
+		<testcase name="Mutant #135" file="src/parser.py" line="132">
+			<system-out>    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:</system-out>
+		</testcase>
+		<testcase name="Mutant #136" file="src/parser.py" line="132">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -129,7 +129,7 @@
+ def _detect_delimiter(text):
+     &quot;&quot;&quot;Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer.&quot;&quot;&quot;
+     first_line = text.split(&quot;\n&quot;, 1)[0]
+-    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:
++    if &quot;;&quot; in first_line and &quot;XX,XX&quot; not in first_line:
+         return &quot;;&quot;
+     return &quot;,&quot;
+ 
+</failure>
+			<system-out>    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:</system-out>
+		</testcase>
+		<testcase name="Mutant #137" file="src/parser.py" line="132">
+			<system-out>    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:</system-out>
+		</testcase>
+		<testcase name="Mutant #138" file="src/parser.py" line="132">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -129,7 +129,7 @@
+ def _detect_delimiter(text):
+     &quot;&quot;&quot;Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer.&quot;&quot;&quot;
+     first_line = text.split(&quot;\n&quot;, 1)[0]
+-    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:
++    if &quot;;&quot; in first_line or &quot;,&quot; not in first_line:
+         return &quot;;&quot;
+     return &quot;,&quot;
+ 
+</failure>
+			<system-out>    if &quot;;&quot; in first_line and &quot;,&quot; not in first_line:</system-out>
+		</testcase>
+		<testcase name="Mutant #139" file="src/parser.py" line="133">
+			<system-out>        return &quot;;&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #140" file="src/parser.py" line="134">
+			<system-out>    return &quot;,&quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #141" file="src/parser.py" line="139">
+			<system-out>    reader = csv.reader(io.StringIO(text), delimiter=_detect_delimiter(text))</system-out>
+		</testcase>
+		<testcase name="Mutant #142" file="src/parser.py" line="140">
+			<system-out>    rows = []</system-out>
+		</testcase>
+		<testcase name="Mutant #143" file="src/parser.py" line="148">
+			<system-out>    if not rows:</system-out>
+		</testcase>
+		<testcase name="Mutant #144" file="src/parser.py" line="149">
+			<system-out>        raise CsvFormatError([RowError(0, &quot;Dosya boş.&quot;)])</system-out>
+		</testcase>
+		<testcase name="Mutant #145" file="src/parser.py" line="149">
+			<system-out>        raise CsvFormatError([RowError(0, &quot;Dosya boş.&quot;)])</system-out>
+		</testcase>
+		<testcase name="Mutant #146" file="src/parser.py" line="150">
+			<system-out>    line, cells = rows[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #147" file="src/parser.py" line="150">
+			<system-out>    line, cells = rows[0]</system-out>
+		</testcase>
+		<testcase name="Mutant #148" file="src/parser.py" line="151">
+			<system-out>    if tuple(cell.lower() for cell in cells) != HEADER:</system-out>
+		</testcase>
+		<testcase name="Mutant #149" file="src/parser.py" line="152">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -149,7 +149,7 @@
+         raise CsvFormatError([RowError(0, &quot;Dosya boş.&quot;)])
+     line, cells = rows[0]
+     if tuple(cell.lower() for cell in cells) != HEADER:
+-        expected = &quot;,&quot;.join(HEADER)
++        expected = &quot;XX,XX&quot;.join(HEADER)
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+     if len(rows) - 1 &gt; MAX_ROWS:
+         raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
+</failure>
+			<system-out>        expected = &quot;,&quot;.join(HEADER)</system-out>
+		</testcase>
+		<testcase name="Mutant #150" file="src/parser.py" line="152">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -149,7 +149,7 @@
+         raise CsvFormatError([RowError(0, &quot;Dosya boş.&quot;)])
+     line, cells = rows[0]
+     if tuple(cell.lower() for cell in cells) != HEADER:
+-        expected = &quot;,&quot;.join(HEADER)
++        expected = None
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+     if len(rows) - 1 &gt; MAX_ROWS:
+         raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
+</failure>
+			<system-out>        expected = &quot;,&quot;.join(HEADER)</system-out>
+		</testcase>
+		<testcase name="Mutant #151" file="src/parser.py" line="153">
+			<system-out>        raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])</system-out>
+		</testcase>
+		<testcase name="Mutant #152" file="src/parser.py" line="154">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -151,7 +151,7 @@
+     if tuple(cell.lower() for cell in cells) != HEADER:
+         expected = &quot;,&quot;.join(HEADER)
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+-    if len(rows) - 1 &gt; MAX_ROWS:
++    if len(rows) + 1 &gt; MAX_ROWS:
+         raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
+ 
+ 
+</failure>
+			<system-out>    if len(rows) - 1 &gt; MAX_ROWS:</system-out>
+		</testcase>
+		<testcase name="Mutant #153" file="src/parser.py" line="154">
+			<system-out>    if len(rows) - 1 &gt; MAX_ROWS:</system-out>
+		</testcase>
+		<testcase name="Mutant #154" file="src/parser.py" line="154">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -151,7 +151,7 @@
+     if tuple(cell.lower() for cell in cells) != HEADER:
+         expected = &quot;,&quot;.join(HEADER)
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+-    if len(rows) - 1 &gt; MAX_ROWS:
++    if len(rows) - 1 &gt;= MAX_ROWS:
+         raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
+ 
+ 
+</failure>
+			<system-out>    if len(rows) - 1 &gt; MAX_ROWS:</system-out>
+		</testcase>
+		<testcase name="Mutant #155" file="src/parser.py" line="155">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -152,7 +152,7 @@
+         expected = &quot;,&quot;.join(HEADER)
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+     if len(rows) - 1 &gt; MAX_ROWS:
+-        raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
++        raise CsvFormatError([RowError(1, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
+ 
+ 
+ def _parse_row(line, cells, fleet):
+</failure>
+			<system-out>        raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])</system-out>
+		</testcase>
+		<testcase name="Mutant #156" file="src/parser.py" line="155">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -152,7 +152,7 @@
+         expected = &quot;,&quot;.join(HEADER)
+         raise CsvFormatError([RowError(line, f&quot;başlık satırı '{expected}' olmalı&quot;)])
+     if len(rows) - 1 &gt; MAX_ROWS:
+-        raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])
++        raise CsvFormatError([RowError(0, f&quot;XXEn fazla {MAX_ROWS} kayıt yüklenebilir.XX&quot;)])
+ 
+ 
+ def _parse_row(line, cells, fleet):
+</failure>
+			<system-out>        raise CsvFormatError([RowError(0, f&quot;En fazla {MAX_ROWS} kayıt yüklenebilir.&quot;)])</system-out>
+		</testcase>
+		<testcase name="Mutant #157" file="src/parser.py" line="160">
+			<system-out>    if len(cells) != len(HEADER):</system-out>
+		</testcase>
+		<testcase name="Mutant #158" file="src/parser.py" line="161">
+			<system-out>        raise ValueError(f&quot;{len(HEADER)} sütun bekleniyor, {len(cells)} bulundu&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #159" file="src/parser.py" line="162">
+			<system-out>    bus, sensor, start_text, end_text = cells</system-out>
+		</testcase>
+		<testcase name="Mutant #160" file="src/parser.py" line="163">
+			<system-out>    if bus not in fleet.buses:</system-out>
+		</testcase>
+		<testcase name="Mutant #161" file="src/parser.py" line="164">
+			<system-out>        raise ValueError(f&quot;tanımsız otobüs '{bus}'&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #162" file="src/parser.py" line="165">
+			<system-out>    if sensor not in fleet.sensors:</system-out>
+		</testcase>
+		<testcase name="Mutant #163" file="src/parser.py" line="166">
+			<system-out>        raise ValueError(f&quot;tanımsız sensör '{sensor}'&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #164" file="src/parser.py" line="167">
+			<system-out>    start = parse_time(start_text)</system-out>
+		</testcase>
+		<testcase name="Mutant #165" file="src/parser.py" line="168">
+			<system-out>    end = parse_time(end_text)</system-out>
+		</testcase>
+		<testcase name="Mutant #166" file="src/parser.py" line="169">
+			<system-out>    if start &gt;= end:</system-out>
+		</testcase>
+		<testcase name="Mutant #167" file="src/parser.py" line="170">
+			<system-out>        raise ValueError(&quot;başlangıç zamanı bitişten küçük olmalı&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #168" file="src/parser.py" line="176">
+			<system-out>    errors = []</system-out>
+		</testcase>
+		<testcase name="Mutant #169" file="src/parser.py" line="177">
+			<system-out>    by_sensor = {}</system-out>
+		</testcase>
+		<testcase name="Mutant #170" file="src/parser.py" line="181">
+			<system-out>        items.sort(key=lambda o: o.start)</system-out>
+		</testcase>
+		<testcase name="Mutant #171" file="src/parser.py" line="182">
+			<system-out>        for previous, current in zip(items, items[1:]):</system-out>
+		</testcase>
+		<testcase name="Mutant #172" file="src/parser.py" line="183">
+			<system-out>            if current.start &lt; previous.end:</system-out>
+		</testcase>
+		<testcase name="Mutant #173" file="src/parser.py" line="184">
+			<system-out>                message = (f&quot;{bus}-{sensor} kaydı {previous.line}. satırdaki &quot;</system-out>
+		</testcase>
+		<testcase name="Mutant #174" file="src/parser.py" line="185">
+			<system-out>                           &quot;kayıtla çakışıyor&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #175" file="src/parser.py" line="185">
+			<system-out>                           &quot;kayıtla çakışıyor&quot;)</system-out>
+		</testcase>
+		<testcase name="Mutant #176" file="src/parser.py" line="196">
+			<failure type="failure" message="bad_survived">--- src/parser.py
++++ src/parser.py
+@@ -193,7 +193,7 @@
+     Dosyada tek bir hatalı satır bile varsa analiz yapılmaz; tüm hatalar
+     satır numaralarıyla birlikte CsvFormatError içinde döndürülür.
+     &quot;&quot;&quot;
+-    rows = _read_rows(text.lstrip(&quot;﻿&quot;))
++    rows = _read_rows(text.lstrip(&quot;XX﻿XX&quot;))
+     _check_header(rows)
+     outages, errors = [], []
+     for line, cells in rows[1:]:
+</failure>
+			<system-out>    rows = _read_rows(text.lstrip(&quot;﻿&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #177" file="src/parser.py" line="196">
+			<system-out>    rows = _read_rows(text.lstrip(&quot;﻿&quot;))</system-out>
+		</testcase>
+		<testcase name="Mutant #178" file="src/parser.py" line="197">
+			<system-out>    _check_header(rows)</system-out>
+		</testcase>
+		<testcase name="Mutant #179" file="src/parser.py" line="198">
+			<system-out>    outages, errors = [], []</system-out>
+		</testcase>
+		<testcase name="Mutant #180" file="src/parser.py" line="199">
+			<system-out>    for line, cells in rows[1:]:</system-out>
+		</testcase>
+		<testcase name="Mutant #181" file="src/parser.py" line="206">
+			<system-out>        errors.sort(key=lambda e: e.line)</system-out>
+		</testcase>
+	</testsuite>
+</testsuites>
+

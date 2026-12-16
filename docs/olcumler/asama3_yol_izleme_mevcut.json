@@ -1,0 +1,64 @@
+{
+ "Y1": [
+  "tests/test_api.py::test_basarili_analiz",
+  "tests/test_api.py::test_g5_dosya_adi_ile_diske_yazilmaz",
+  "tests/test_api.py::test_ornek_dosya_analiz_edilir",
+  "tests/test_api.py::test_turkce_excel_kodlamasi",
+  "tests/test_engine.py::test_d1_tek_sensor",
+  "tests/test_engine.py::test_d4_kismi_cakisma",
+  "tests/test_engine.py::test_d7_uc_uca_degen_araliklar_cakismaz",
+  "tests/test_engine.py::test_d8_saniye_hassasiyeti",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[2-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[3-6]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-6]",
+  "tests/test_engine.py::test_ozet_sayimlari",
+  "tests/test_engine.py::test_performans[1000-2.0]",
+  "tests/test_engine.py::test_performans[10000-10.0]"
+ ],
+ "Y10": [
+  "tests/test_api.py::test_ornek_dosya_analiz_edilir",
+  "tests/test_engine.py::test_d4_kismi_cakisma",
+  "tests/test_engine.py::test_d7_uc_uca_degen_araliklar_cakismaz",
+  "tests/test_engine.py::test_performans[1000-2.0]",
+  "tests/test_engine.py::test_performans[10000-10.0]"
+ ],
+ "Y3": [
+  "tests/test_api.py::test_ornek_dosya_analiz_edilir",
+  "tests/test_engine.py::test_d2_bir_otobusun_tumu",
+  "tests/test_engine.py::test_d4_kismi_cakisma",
+  "tests/test_engine.py::test_d5_oncelik_istasyon_otobusten_once",
+  "tests/test_engine.py::test_d6_filonun_bir_kismi_istasyon_degil",
+  "tests/test_engine.py::test_d8_saniye_hassasiyeti",
+  "tests/test_engine.py::test_performans[1000-2.0]",
+  "tests/test_engine.py::test_performans[10000-10.0]"
+ ],
+ "Y5": [
+  "tests/test_api.py::test_ornek_dosya_analiz_edilir",
+  "tests/test_engine.py::test_d3_tum_filo_istasyon",
+  "tests/test_engine.py::test_d5_oncelik_istasyon_otobusten_once",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[2-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[3-6]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-6]",
+  "tests/test_engine.py::test_istasyondan_sonra_bir_otobus_devam_ediyor",
+  "tests/test_engine.py::test_performans[1000-2.0]",
+  "tests/test_engine.py::test_performans[10000-10.0]"
+ ],
+ "Y8": [
+  "tests/test_api.py::test_ornek_dosya_analiz_edilir",
+  "tests/test_engine.py::test_ayni_karar_uc_uca_gelince_birlesir",
+  "tests/test_engine.py::test_bosluklu_kesintiler_ayri_kalir",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[2-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[3-6]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-3]",
+  "tests/test_engine.py::test_farkli_filo_boyutlari[5-6]",
+  "tests/test_engine.py::test_istasyondan_sonra_bir_otobus_devam_ediyor",
+  "tests/test_engine.py::test_ozet_sayimlari",
+  "tests/test_engine.py::test_performans[1000-2.0]",
+  "tests/test_engine.py::test_performans[10000-10.0]"
+ ],
+ "diger(True, False, None, None)": [
+  "tests/test_engine.py::test_tek_otobuslu_filoda_istasyon_karari_verilmez"
+ ]
+}

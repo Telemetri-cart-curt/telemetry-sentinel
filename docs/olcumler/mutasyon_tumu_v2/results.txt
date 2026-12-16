@@ -1,0 +1,21 @@
+mod: tumu
+runner: python -m pytest -x -q -p no:cacheprovider tests
+süre_sn: 335
+mutmut_cikis_kodu: 2
+
+To apply a mutant on disk:
+    mutmut apply <id>
+
+To show a mutant:
+    mutmut show <id>
+
+
+Survived 🙁 (17)
+
+---- src/decision_engine.py (2) ----
+
+11, 42
+
+---- src/parser.py (15) ----
+
+80, 82, 84, 87, 94, 98, 101, 103, 105, 107, 110, 114, 131, 136, 176

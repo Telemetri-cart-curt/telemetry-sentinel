@@ -1,0 +1,38 @@
+tarih (UTC): 2026-12-09 08:31:10
+docker: 29.6.1 | Docker Compose version v5.2.0
+
+== 1. docker build --no-cache -t telemetry-sentinel .
+cikis_kodu: 0 (deneme sayisi: 1)
+derleme_suresi_sn: 9.3
+imaj_boyutu: 236MB
+calisan_kullanici: appuser
+
+== 2. docker-compose up --build -d
+cikis_kodu: 0
+saglik_durumu: healthy
+saglikli_olma_suresi_sn: 32.2   (up komutunun başından itibaren)
+
+== 3. Uç noktalar
+GET / : 200
+GET /docs : 200
+GET /api/fleet : 200 {"otobusler":["B1","B2","B3"],"sensorler":["S1","S2","S3"]}
+GET /ornek.csv : 200 repodakiyle_ayni=evet
+POST /api/analyze ornek.csv : 200
+  record_count=13 summary={'istasyon': 1, 'otobus': 1, 'sensor': 4}
+  kural 3 | 00:00:01–00:00:04 arası sorun B2 otobüsünün S2 sensöründe.
+  kural 3 | 00:00:02–00:00:05 arası sorun B1 otobüsünün S1 sensöründe.
+  kural 2 | 00:00:05–00:00:09 arası sorun B1 otobüsünde.
+  kural 3 | 00:00:09–00:00:10 arası sorun B1 otobüsünün S2, S3 sensörlerinde.
+  kural 3 | 00:00:10–00:00:12 arası sorun B1 otobüsünün S2 sensöründe.
+  kural 1 | 00:00:20–00:00:25 arası sorun ana istasyonda.
+POST /api/analyze x.exe : 415
+POST /api/analyze hatali satir : 422
+
+== 4. filo.json canlı güncelleme (ayrı konteyner, port 8001)
+once : {"otobusler":["B1","B2"],"sensorler":["S1"]}
+sonra: {"otobusler":["B1","B2","B3","B4"],"sensorler":["S1","S2"]}   (konteyner yeniden başlatılmadı)
+
+== 5. Durdurma
+deneme konteyneri durduruldu
+docker-compose down tamam
+calisan_proje_konteyneri: 0

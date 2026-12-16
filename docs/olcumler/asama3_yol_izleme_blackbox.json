@@ -1,0 +1,40 @@
+{
+ "Y1": [
+  "tests/test_blackbox.py::test_ep01_ornek_dosyanin_tam_sonucu",
+  "tests/test_blackbox.py::test_ep15_buyuk_harfli_uzanti_kabul_edilir",
+  "tests/test_blackbox.py::test_karar_tablosu_mesajlari[SD-05 k\\u0131smi \\xe7ak\\u0131\\u015fma-rows3-expected_messages3]",
+  "tests/test_blackbox.py::test_sd01_tek_saniyelik_kesinti",
+  "tests/test_blackbox.py::test_sd03_ayni_saniyede_baslayip_biten_iki_kesinti",
+  "tests/test_blackbox.py::test_sd04_bitis_ani_araliga_dahil_degil",
+  "tests/test_blackbox.py::test_sd06_otobus_kesintisi_sensor_kesintisinin_icinde",
+  "tests/test_blackbox.py::test_sd09_gunun_sinirlari"
+ ],
+ "Y10": [
+  "tests/test_blackbox.py::test_ep01_ornek_dosyanin_tam_sonucu",
+  "tests/test_blackbox.py::test_sd04_bitis_ani_araliga_dahil_degil"
+ ],
+ "Y3": [
+  "tests/test_blackbox.py::test_ep01_ornek_dosyanin_tam_sonucu",
+  "tests/test_blackbox.py::test_karar_tablosu_mesajlari[SD-05 k\\u0131smi \\xe7ak\\u0131\\u015fma-rows3-expected_messages3]",
+  "tests/test_blackbox.py::test_kr03_iki_otobus_farkli_araliklarla",
+  "tests/test_blackbox.py::test_kr04_ayni_anda_otobus_ve_sensor_arizasi",
+  "tests/test_blackbox.py::test_kr08_filoya_otobus_eklenince_kod_degismeden_calisir",
+  "tests/test_blackbox.py::test_sd06_otobus_kesintisi_sensor_kesintisinin_icinde",
+  "tests/test_blackbox.py::test_sd07_bir_otobus_haric_tum_filo_istasyon_degil",
+  "tests/test_blackbox.py::test_sd08_istasyon_arizasinin_bitis_siniri"
+ ],
+ "Y5": [
+  "tests/test_blackbox.py::test_ep01_ornek_dosyanin_tam_sonucu",
+  "tests/test_blackbox.py::test_karar_tablosu_mesajlari[KR-01 t\\xfcm filo-rows0-expected_messages0]",
+  "tests/test_blackbox.py::test_sd08_istasyon_arizasinin_bitis_siniri"
+ ],
+ "Y8": [
+  "tests/test_blackbox.py::test_ep01_ornek_dosyanin_tam_sonucu",
+  "tests/test_blackbox.py::test_karar_tablosu_mesajlari[KR-02 tek otob\\xfcs-rows1-expected_messages1]",
+  "tests/test_blackbox.py::test_karar_tablosu_mesajlari[KR-05 tek sens\\xf6r-rows2-expected_messages2]",
+  "tests/test_blackbox.py::test_kr03_iki_otobus_farkli_araliklarla"
+ ],
+ "diger(True, False, None, None)": [
+  "tests/test_blackbox.py::test_kr07_tek_otobuslu_filoda_otobus_karari"
+ ]
+}

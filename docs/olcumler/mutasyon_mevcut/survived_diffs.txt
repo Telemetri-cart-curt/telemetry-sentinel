@@ -1,0 +1,377 @@
+===== mutant 7
+--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -20,7 +20,7 @@
+ BUS = "otobus"
+ SENSOR = "sensor"
+ 
+-RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
++RULE_NUMBERS = {STATION: 2, BUS: 2, SENSOR: 3}
+ 
+ 
+ @dataclass(frozen=True)
+
+===== mutant 8
+--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -20,7 +20,7 @@
+ BUS = "otobus"
+ SENSOR = "sensor"
+ 
+-RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
++RULE_NUMBERS = {STATION: 1, BUS: 3, SENSOR: 3}
+ 
+ 
+ @dataclass(frozen=True)
+
+===== mutant 11
+--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -23,7 +23,7 @@
+ RULE_NUMBERS = {STATION: 1, BUS: 2, SENSOR: 3}
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Finding:
+     """Bir zaman aralığı için verilen arıza kararı."""
+ 
+
+===== mutant 42
+--- src/decision_engine.py
++++ src/decision_engine.py
+@@ -77,7 +77,7 @@
+     times = sorted(events)
+     for current, following in zip(times, times[1:]):
+         for key, delta in events[current]:
+-            active[key] += delta
++            active[key] -= delta
+             if active[key] == 0:
+                 del active[key]
+         if active:
+
+===== mutant 76
+--- src/parser.py
++++ src/parser.py
+@@ -20,7 +20,7 @@
+ 
+ HEADER = ("otobus", "sensor", "baslangic", "bitis")
+ TIME_PATTERN = re.compile(r"^([01]\d|2[0-3]):([0-5]\d):([0-5]\d)$")
+-MAX_ROWS = 100_000
++MAX_ROWS = 100001
+ MAX_REPORTED_ERRORS = 20
+ 
+ 
+
+===== mutant 80
+--- src/parser.py
++++ src/parser.py
+@@ -24,7 +24,7 @@
+ MAX_REPORTED_ERRORS = 20
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Fleet:
+     """Filodaki otobüsler ve her otobüste bulunan sensörler (otobüsler özdeş)."""
+ 
+
+===== mutant 82
+--- src/parser.py
++++ src/parser.py
+@@ -32,7 +32,7 @@
+     sensors: tuple
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class Outage:
+     """Bir sensörde [start, end) aralığında yaşanan veri kesintisi (saniye)."""
+ 
+
+===== mutant 84
+--- src/parser.py
++++ src/parser.py
+@@ -40,7 +40,7 @@
+     sensor: str
+     start: int
+     end: int
+-    line: int = field(default=0, compare=False)
++    line: int = field(default=1, compare=False)
+ 
+ 
+ @dataclass(frozen=True)
+
+===== mutant 87
+--- src/parser.py
++++ src/parser.py
+@@ -43,7 +43,7 @@
+     line: int = field(default=0, compare=False)
+ 
+ 
+-@dataclass(frozen=True)
++@dataclass(frozen=False)
+ class RowError:
+     """Kullanıcıya gösterilecek, satır numaralı hata."""
+ 
+
+===== mutant 94
+--- src/parser.py
++++ src/parser.py
+@@ -66,7 +66,7 @@
+     def __init__(self, errors):
+         self.errors = errors[:MAX_REPORTED_ERRORS]
+         self.total = len(errors)
+-        super().__init__("; ".join(str(e) for e in self.errors))
++        super().__init__("XX; XX".join(str(e) for e in self.errors))
+ 
+ 
+ # --------------------------------------------------------------------------
+
+===== mutant 98
+--- src/parser.py
++++ src/parser.py
+@@ -75,7 +75,7 @@
+ 
+ def _clean_name_list(value, key):
+     if not isinstance(value, list) or not value:
+-        raise FleetError(f"filo.json: '{key}' boş olmayan bir liste olmalı")
++        raise FleetError(f"XXfilo.json: '{key}' boş olmayan bir liste olmalıXX")
+     names = [str(item).strip() for item in value]
+     if any(not name for name in names):
+         raise FleetError(f"filo.json: '{key}' içinde boş isim var")
+
+===== mutant 101
+--- src/parser.py
++++ src/parser.py
+@@ -78,7 +78,7 @@
+         raise FleetError(f"filo.json: '{key}' boş olmayan bir liste olmalı")
+     names = [str(item).strip() for item in value]
+     if any(not name for name in names):
+-        raise FleetError(f"filo.json: '{key}' içinde boş isim var")
++        raise FleetError(f"XXfilo.json: '{key}' içinde boş isim varXX")
+     if len(set(names)) != len(names):
+         raise FleetError(f"filo.json: '{key}' içinde tekrar eden isim var")
+     return tuple(names)
+
+===== mutant 103
+--- src/parser.py
++++ src/parser.py
+@@ -80,7 +80,7 @@
+     if any(not name for name in names):
+         raise FleetError(f"filo.json: '{key}' içinde boş isim var")
+     if len(set(names)) != len(names):
+-        raise FleetError(f"filo.json: '{key}' içinde tekrar eden isim var")
++        raise FleetError(f"XXfilo.json: '{key}' içinde tekrar eden isim varXX")
+     return tuple(names)
+ 
+ 
+
+===== mutant 105
+--- src/parser.py
++++ src/parser.py
+@@ -87,7 +87,7 @@
+ def fleet_from_dict(data):
+     """Sözlükten Fleet nesnesi üretir ve doğrular."""
+     if not isinstance(data, dict):
+-        raise FleetError("filo.json bir JSON nesnesi olmalı")
++        raise FleetError("XXfilo.json bir JSON nesnesi olmalıXX")
+     buses = _clean_name_list(data.get("otobusler"), "otobusler")
+     sensors = _clean_name_list(data.get("sensorler"), "sensorler")
+     return Fleet(buses=buses, sensors=sensors)
+
+===== mutant 107
+--- src/parser.py
++++ src/parser.py
+@@ -88,7 +88,7 @@
+     """Sözlükten Fleet nesnesi üretir ve doğrular."""
+     if not isinstance(data, dict):
+         raise FleetError("filo.json bir JSON nesnesi olmalı")
+-    buses = _clean_name_list(data.get("otobusler"), "otobusler")
++    buses = _clean_name_list(data.get("otobusler"), "XXotobuslerXX")
+     sensors = _clean_name_list(data.get("sensorler"), "sensorler")
+     return Fleet(buses=buses, sensors=sensors)
+ 
+
+===== mutant 110
+--- src/parser.py
++++ src/parser.py
+@@ -89,7 +89,7 @@
+     if not isinstance(data, dict):
+         raise FleetError("filo.json bir JSON nesnesi olmalı")
+     buses = _clean_name_list(data.get("otobusler"), "otobusler")
+-    sensors = _clean_name_list(data.get("sensorler"), "sensorler")
++    sensors = _clean_name_list(data.get("sensorler"), "XXsensorlerXX")
+     return Fleet(buses=buses, sensors=sensors)
+ 
+ 
+
+===== mutant 114
+--- src/parser.py
++++ src/parser.py
+@@ -98,7 +98,7 @@
+     try:
+         data = json.loads(Path(path).read_text(encoding="utf-8"))
+     except (OSError, json.JSONDecodeError) as exc:
+-        raise FleetError(f"filo.json okunamadı: {exc}") from exc
++        raise FleetError(f"XXfilo.json okunamadı: {exc}XX") from exc
+     return fleet_from_dict(data)
+ 
+ 
+
+===== mutant 117
+--- src/parser.py
++++ src/parser.py
+@@ -110,7 +110,7 @@
+     """'SS:DD:ss' biçimindeki zamanı gün başından itibaren saniyeye çevirir."""
+     match = TIME_PATTERN.match(text.strip())
+     if not match:
+-        raise ValueError(f"geçersiz zaman '{text}' (beklenen biçim SS:DD:ss)")
++        raise ValueError(f"XXgeçersiz zaman '{text}' (beklenen biçim SS:DD:ss)XX")
+     hours, minutes, seconds = (int(part) for part in match.groups())
+     return hours * 3600 + minutes * 60 + seconds
+ 
+
+===== mutant 130
+--- src/parser.py
++++ src/parser.py
+@@ -128,7 +128,7 @@
+ 
+ def _detect_delimiter(text):
+     """Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer."""
+-    first_line = text.split("\n", 1)[0]
++    first_line = text.split("XX\nXX", 1)[0]
+     if ";" in first_line and "," not in first_line:
+         return ";"
+     return ","
+
+===== mutant 131
+--- src/parser.py
++++ src/parser.py
+@@ -128,7 +128,7 @@
+ 
+ def _detect_delimiter(text):
+     """Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer."""
+-    first_line = text.split("\n", 1)[0]
++    first_line = text.split("\n", 2)[0]
+     if ";" in first_line and "," not in first_line:
+         return ";"
+     return ","
+
+===== mutant 136
+--- src/parser.py
++++ src/parser.py
+@@ -129,7 +129,7 @@
+ def _detect_delimiter(text):
+     """Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer."""
+     first_line = text.split("\n", 1)[0]
+-    if ";" in first_line and "," not in first_line:
++    if ";" in first_line and "XX,XX" not in first_line:
+         return ";"
+     return ","
+ 
+
+===== mutant 138
+--- src/parser.py
++++ src/parser.py
+@@ -129,7 +129,7 @@
+ def _detect_delimiter(text):
+     """Türkçe Excel noktalı virgül kullandığı için ayracı ilk satırdan seçer."""
+     first_line = text.split("\n", 1)[0]
+-    if ";" in first_line and "," not in first_line:
++    if ";" in first_line or "," not in first_line:
+         return ";"
+     return ","
+ 
+
+===== mutant 149
+--- src/parser.py
++++ src/parser.py
+@@ -149,7 +149,7 @@
+         raise CsvFormatError([RowError(0, "Dosya boş.")])
+     line, cells = rows[0]
+     if tuple(cell.lower() for cell in cells) != HEADER:
+-        expected = ",".join(HEADER)
++        expected = "XX,XX".join(HEADER)
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+     if len(rows) - 1 > MAX_ROWS:
+         raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
+
+===== mutant 150
+--- src/parser.py
++++ src/parser.py
+@@ -149,7 +149,7 @@
+         raise CsvFormatError([RowError(0, "Dosya boş.")])
+     line, cells = rows[0]
+     if tuple(cell.lower() for cell in cells) != HEADER:
+-        expected = ",".join(HEADER)
++        expected = None
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+     if len(rows) - 1 > MAX_ROWS:
+         raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
+
+===== mutant 152
+--- src/parser.py
++++ src/parser.py
+@@ -151,7 +151,7 @@
+     if tuple(cell.lower() for cell in cells) != HEADER:
+         expected = ",".join(HEADER)
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+-    if len(rows) - 1 > MAX_ROWS:
++    if len(rows) + 1 > MAX_ROWS:
+         raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
+ 
+ 
+
+===== mutant 154
+--- src/parser.py
++++ src/parser.py
+@@ -151,7 +151,7 @@
+     if tuple(cell.lower() for cell in cells) != HEADER:
+         expected = ",".join(HEADER)
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+-    if len(rows) - 1 > MAX_ROWS:
++    if len(rows) - 1 >= MAX_ROWS:
+         raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
+ 
+ 
+
+===== mutant 155
+--- src/parser.py
++++ src/parser.py
+@@ -152,7 +152,7 @@
+         expected = ",".join(HEADER)
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+     if len(rows) - 1 > MAX_ROWS:
+-        raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
++        raise CsvFormatError([RowError(1, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
+ 
+ 
+ def _parse_row(line, cells, fleet):
+
+===== mutant 156
+--- src/parser.py
++++ src/parser.py
+@@ -152,7 +152,7 @@
+         expected = ",".join(HEADER)
+         raise CsvFormatError([RowError(line, f"başlık satırı '{expected}' olmalı")])
+     if len(rows) - 1 > MAX_ROWS:
+-        raise CsvFormatError([RowError(0, f"En fazla {MAX_ROWS} kayıt yüklenebilir.")])
++        raise CsvFormatError([RowError(0, f"XXEn fazla {MAX_ROWS} kayıt yüklenebilir.XX")])
+ 
+ 
+ def _parse_row(line, cells, fleet):
+
+===== mutant 176
+--- src/parser.py
++++ src/parser.py
+@@ -193,7 +193,7 @@
+     Dosyada tek bir hatalı satır bile varsa analiz yapılmaz; tüm hatalar
+     satır numaralarıyla birlikte CsvFormatError içinde döndürülür.
+     """
+-    rows = _read_rows(text.lstrip("﻿"))
++    rows = _read_rows(text.lstrip("XX﻿XX"))
+     _check_header(rows)
+     outages, errors = [], []
+     for line, cells in rows[1:]:
+
